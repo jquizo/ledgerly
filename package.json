@@ -1,0 +1,18 @@
+{
+  "name": "website-template",
+  "version": "1.0.0",
+  "description": "A static HTML/CSS/JS starter template styled with Tailwind CSS and animated with GSAP.",
+  "main": "index.js",
+  "scripts": {
+    "build": "tailwindcss -i input.css -o output.css",
+    "watch": "tailwindcss -i input.css -o output.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.2.4",
+    "tailwindcss": "^4.2.4"
+  }
+}

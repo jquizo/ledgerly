@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Template — Replace With Your Title</title>
+  <meta name="description" content="A starter website template. Replace this description with a short summary of your own site.">
+  <meta name="author" content="Your Name">
+  <link rel="stylesheet" href="output.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400&display=swap"></noscript>
+  <link rel="icon" type="image/svg+xml" href="/public/placeholder-favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Website Template">
+  <meta property="og:description" content="A starter website template. Replace with your own summary.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/public/placeholder-og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Website Template">
+  <meta name="twitter:description" content="A starter website template. Replace with your own summary.">
+  <meta name="twitter:image" content="https://example.com/public/placeholder-og.png">
+  <style>
+    @font-face {
+      font-family: 'OverusedGrotesk';
+      src: url('/assets/fonts/Overused-Grotesk-main/fonts/woff2/OverusedGrotesk-Roman.woff2') format('woff2'),
+           url('/assets/fonts/Overused-Grotesk-main/fonts/woff/OverusedGrotesk-Roman.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    html { -webkit-tap-highlight-color: rgba(0,0,0,0); scroll-behavior: smooth; }
+    #services, #work, #trust-stats, #contact { scroll-margin-top: 64px; }
+    body {
+      font-family: 'OverusedGrotesk', sans-serif;
+      background: #f3f3f3;
+      color: rgba(0,0,0,0.88);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-size: 16px;
+      margin: 0;
+      text-rendering: optimizeLegibility;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    a { text-decoration: none; }
+
+    /* Scroll-triggered nav border */
+    #main-nav { border-bottom: 1px solid transparent; transition: border-color 200ms ease; }
+    #main-nav.nav-scrolled { border-bottom-color: #e5e5e5; }
+
+    /* Nav link slide-in indicator */
+    .nav-link {
+      position: relative;
+      overflow: hidden;
+      font-size: 15px;
+      color: rgba(51,65,85,0.72);
+      padding: 5px 12px;
+      border-radius: 5px;
+      transition: color 0.15s ease;
+    }
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%) scaleY(0);
+      width: 3px;
+      height: 50%;
+      border-radius: 0 3px 3px 0;
+      background: #334155;
+      transition: transform 0.2s ease;
+    }
+    .nav-link:hover { color: #334155; }
+    .nav-link:hover::before { transform: translateY(-50%) scaleY(1); }
+    @media (max-width: 767px) {
+      .nav-links-wrap { display: none; }
+    }
+
+    /* Hamburger button */
+    #hamburger {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    @media (max-width: 767px) { #hamburger { display: flex; } }
+    .hamburger-line {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #334155;
+      border-radius: 2px;
+      transform-origin: center;
+      transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #hamburger.open .hamburger-line:first-child { transform: translateY(4px) rotate(45deg); }
+    #hamburger.open .hamburger-line:last-child  { transform: translateY(-4px) rotate(-45deg); }
+
+    /* Mobile menu panel */
+    #mobile-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #f5f5f4;
+      border-bottom: 1px solid #e5e5e5;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 250ms ease, transform 250ms ease;
+    }
+    @media (max-width: 767px) { #mobile-menu { display: block; } }
+    #mobile-menu.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    #mobile-menu-inner { padding: 0 24px; }
+    #mobile-menu .mob-link {
+      display: block;
+      padding: 14px 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(51,65,85,0.72);
+      border-bottom: 1px solid #e5e5e5;
+      transition: color 150ms ease;
+    }
+    #mobile-menu .mob-link:last-child { border-bottom: none; padding-bottom: 20px; }
+    #mobile-menu .mob-link:hover { color: #334155; }
+
+    /* gg-mail CSS icon */
+    .gg-mail,
+    .gg-mail::after {
+      display: block;
+      box-sizing: border-box;
+      height: 14px;
+      border: 2px solid;
+    }
+    .gg-mail {
+      overflow: hidden;
+      transform: scale(var(--ggs, 1));
+      position: relative;
+      width: 18px;
+      border-radius: 2px;
+    }
+    .gg-mail::after {
+      content: "";
+      position: absolute;
+      border-radius: 3px;
+      width: 14px;
+      transform: rotate(-45deg);
+      bottom: 3px;
+      left: 0;
+    }
+
+    /* Email slide pill */
+    .email-pill-wrap {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+      background: #e5e5e5;
+      border-radius: 999px;
+      padding: 14px 28px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, transform 0.2s ease;
+    }
+    .email-pill-wrap:hover { transform: scale(1.05); }
+    .email-pill-wrap .gg-mail { --ggs: 1.3; }
+    @media (max-width: 767px) { .email-pill-wrap { min-height: 44px; } }
+    .email-pill-front,
+    .email-pill-back {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(51,65,85,0.88);
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .email-pill-front {
+      position: relative;
+      transform: translateY(0);
+    }
+    .email-pill-back {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      text-align: center;
+      transform: translateY(-200%);
+    }
+    @media (hover: hover) {
+      .email-pill-front { display: none !important; }
+      .email-pill-back { position: relative; transform: none; left: auto; right: auto; transition: none; }
+      .email-pill-wrap:hover { background: #d4d4d4; }
+    }
+    .email-pill-wrap:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+    
+
+
+
+
+    @media (prefers-reduced-motion: reduce) {
+      .email-pill-front, .email-pill-back { transition: none; }
+    }
+
+
+    /* ===== HERO HEADLINE ANIMATION ===== */
+    .w { display: inline-block; }
+    .trusted {
+      font-style: italic;
+      padding-right: 0.12em;
+      background-image: linear-gradient(110deg, #9CD4B6 0%, #9CD4B6 38%, #FBF8F3 50%, #9CD4B6 62%, #9CD4B6 100%);
+      background-size: 280% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    #services { padding-top: 40px; }
+    @media (max-width: 768px) {
+      main#main-content > section:first-child {
+        padding-top: 64px;
+        padding-bottom: 24px;
+      }
+      #services { padding-top: 24px; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      #about-contact-row { gap: 2rem; }
+      #about-contact-row > div:first-child { flex-direction: column; }
+    }
+
+    footer {
+      border-top: 1px solid transparent;
+      border-image: linear-gradient(135deg, #60a5fa 0%, #2563eb 45%, #1e40af 100%) 1;
+    }
+
+    /* ===== DEPTH A: GRAIN + RADIAL GLOW (light sections) ===== */
+    .grain-section { isolation: isolate; }
+    .grain-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 75% 55% at 72% 38%, rgba(37,99,235,0.11) 0%, transparent 62%),
+        radial-gradient(ellipse 55% 75% at 12% 82%, rgba(51,65,85,0.06) 0%, transparent 58%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .grain-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      background-repeat: repeat;
+      pointer-events: none;
+      z-index: 0;
+      mix-blend-mode: multiply;
+      opacity: 0.55;
+    }
+
+
+    /* ===== BRUTALIST CARDS ===== */
+    .brut-card {
+      flex: 1 1 260px;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 18px 18px 20px;
+      border: 2px solid #0f172a;
+      box-shadow: 4px 4px 0 #0f172a;
+      border-radius: 0;
+      cursor: default;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    @media (hover: hover) {
+      .brut-card:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 #0f172a;
+      }
+    }
+    .brut-card--service { background: #e9edf0; }
+    .brut-card--why     { background: #eef2ff; }
+    .brut-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border: 2px solid #0f172a;
+      border-radius: 0;
+    }
+    .brut-chip--service { background: #334155; border: none; border-radius: 50%; width: 10px; height: 10px; }
+    .brut-chip--why     { background: #2563eb; color: #fff; border-radius: 50%; }
+    .brut-card:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .brut-card { transition: none; }
+    }
+    .email-pill-wrap {
+      box-shadow: 0 2px 8px rgba(51,65,85,0.08), 0 1px 2px rgba(51,65,85,0.04);
+    }
+
+    /* ===== CTA BUTTON ===== */
+    .btn-brutalist {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #334155;
+      color: #f5f5f4;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.04545;
+      padding: 12px 22px;
+      border-radius: 0;
+      border: 2px solid #0f172a;
+      box-shadow: 4px 4px 0 #0f172a;
+      text-decoration: none;
+      cursor: pointer;
+      transition: box-shadow 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-brutalist:hover {
+      background: #1e293b;
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #0f172a;
+    }
+    .btn-brutalist:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0 0 0 #0f172a;
+    }
+    .btn-brutalist:focus-visible {
+      outline: 2px solid #0f172a;
+      outline-offset: 3px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-brutalist { transition: none; }
+    }
+    #emailPill { font-size: 1rem; }
+
+    /* ===== SECTION HEADINGS ===== */
+    .col-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #334155;
+      margin: 0 0 24px;
+    }
+    @media (min-width: 768px) { .col-heading { font-size: 44px; } }
+    /* ── Services widget ── */
+    .svc-widget {
+      margin-top: 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+    /* Mobile: nav hidden, items stacked as accordion */
+    .svc-nav { display: none; }
+    .svc-item {
+      background: #E7EBEE;
+      border-bottom: 1px solid #d8dde2;
+    }
+    .svc-item:last-child { border-bottom: none; }
+    .svc-acc-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 18px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.18s ease;
+    }
+    .svc-acc-btn:hover { background: rgba(45,62,80,0.06); }
+    .svc-item.is-open .svc-acc-btn { background: #2D3E50; }
+    .svc-acc-btn:focus-visible { outline: 2px solid #FF9F1C; outline-offset: -2px; }
+    .svc-acc-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      color: #2D3E50;
+      transition: background 0.18s, color 0.18s;
+    }
+    .svc-item.is-open .svc-acc-icon { background: rgba(255,255,255,0.15); color: #fff; }
+    .svc-acc-title-text {
+      flex: 1;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #1a2533;
+      line-height: 1.3;
+      transition: color 0.18s;
+    }
+    .svc-item.is-open .svc-acc-title-text { color: #fff; }
+    .svc-acc-chevron {
+      flex-shrink: 0;
+      color: #6b7e90;
+      transition: transform 0.25s ease, color 0.18s;
+    }
+    .svc-item.is-open .svc-acc-chevron { transform: rotate(180deg); color: rgba(255,255,255,0.55); }
+    .svc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease;
+    }
+    .svc-item.is-open .svc-body { max-height: 700px; }
+    .svc-body-inner { padding: 16px 20px 20px 20px; border-top: 1px solid #e2e6ea; }
+    .svc-panel-title { display: none; }
+    .svc-body-inner p { font-size: 15px; color: #334155; line-height: 1.7; margin: 0; }
+    .svc-body-inner p + p { margin-top: 12px; }
+    /* Desktop: tab panel */
+    @media (min-width: 768px) {
+      .svc-widget { display: flex; min-height: 360px; }
+      .svc-nav {
+        display: flex;
+        flex-direction: column;
+        width: 230px;
+        flex-shrink: 0;
+        background: #2D3E50;
+        padding: 8px 0;
+      }
+      .svc-nav-tab {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 18px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+        position: relative;
+        transition: background 0.15s;
+      }
+      .svc-nav-tab:hover { background: rgba(255,255,255,0.07); }
+      .svc-nav-tab[aria-selected="true"] { background: rgba(255,255,255,0.12); }
+      .svc-nav-tab[aria-selected="true"]::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 6px; bottom: 6px;
+        width: 3px;
+        background: #FF9F1C;
+        border-radius: 0 2px 2px 0;
+      }
+      .svc-nav-tab:focus-visible { outline: 2px solid #FF9F1C; outline-offset: -2px; }
+      .svc-nav-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.1);
+        border-radius: 5px;
+        width: 26px;
+        height: 26px;
+        flex-shrink: 0;
+        color: rgba(255,255,255,0.55);
+        transition: background 0.15s, color 0.15s;
+      }
+      .svc-nav-tab[aria-selected="true"] .svc-nav-icon { background: rgba(255,159,28,0.2); color: #FF9F1C; }
+      .svc-nav-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(255,255,255,0.6);
+        line-height: 1.3;
+        transition: color 0.15s;
+      }
+      .svc-nav-tab[aria-selected="true"] .svc-nav-label { color: #fff; font-weight: 600; }
+      .svc-items { flex: 1; background: #fff; }
+      .svc-item { display: none; background: #fff; border: none; }
+      .svc-item.is-active { display: block; }
+      .svc-acc-btn { display: none; }
+      .svc-body { max-height: none; overflow: visible; }
+      .svc-body-inner { padding: 32px 36px; border-top: none; }
+      .svc-panel-title {
+        display: block;
+        font-size: 19px;
+        font-weight: 700;
+        color: #1a2533;
+        margin: 0 0 16px 0;
+        line-height: 1.3;
+      }
+    }
+
+    /* ===== WORK DRAG RAIL ===== */
+    .rail { position: relative; }
+    .rail:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 6px;
+      border-radius: 18px;
+    }
+    /* Viewport clips the track horizontally; the track's vertical padding leaves
+       room for the card hover-lift, shadow and focus ring so they aren't cropped. */
+    .rail-viewport { overflow: hidden; cursor: grab; }
+    .rail-viewport.is-dragging { cursor: grabbing; }
+    .rail-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      padding: 14px 4px 30px;
+      will-change: transform;
+      touch-action: pan-y;
+    }
+    .rail-card {
+      flex: 0 0 340px;
+      width: 340px;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      border-radius: 0;
+      box-shadow: 4px 4px 0 #0f172a;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+      -webkit-user-select: none;
+      user-select: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    @media (hover: hover) {
+      .rail-card:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 #0f172a;
+      }
+    }
+    .rail-card:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 3px;
+    }
+    .rail-card-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--thumb, #334155);
+      border-bottom: 2px solid #0f172a;
+      filter: brightness(0.85);
+    }
+    .rail-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 18px 20px 20px;
+    }
+    .rail-card-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #0f172a;
+      margin: 0 0 8px;
+    }
+    .rail-card-blurb {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(15,23,42,0.65);
+      margin: 0;
+    }
+    .rail-card-blurb ul {
+      list-style: disc;
+      padding-left: 16px;
+      margin: 6px 0 0;
+    }
+    .rail-card-blurb li {
+      margin-bottom: 4px;
+    }
+    .rail-card-tags {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      z-index: 2;
+    }
+    .rail-card-tags li {
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #0f172a;
+      background: #f5f5f4;
+      border: 1.5px solid #0f172a;
+      padding: 2px 6px;
+      border-radius: 0;
+      line-height: 1.5;
+    }
+    .rail-card-cta {
+      margin-top: auto;
+      padding-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #334155;
+      transition: color 0.15s ease;
+    }
+    .rail-card-cta svg { transition: transform 0.2s ease; }
+    @media (hover: hover) {
+      .rail-card:hover .rail-card-cta { color: #2563eb; }
+      .rail-card:hover .rail-card-cta svg { transform: translateX(4px); }
+    }
+
+    /* ── Controls: scrubber + counter + arrows ── */
+    .rail-controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .rail-scrub {
+      position: relative;
+      flex: 1;
+      height: 3px;
+      border-radius: 0;
+      background: rgba(15,23,42,0.15);
+    }
+    .rail-scrub-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0%;
+      background: #0f172a;
+    }
+    .rail-scrub-knob {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 10px;
+      height: 10px;
+      border-radius: 0;
+      background: #2563eb;
+      border: 2px solid #0f172a;
+      transform: translate(-50%, -50%);
+    }
+    .rail-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .rail-counter {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(15,23,42,0.5);
+      white-space: nowrap;
+    }
+    .rail-arrows { display: flex; gap: 8px; }
+    .rail-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 0;
+      border: 2px solid #0f172a;
+      background: transparent;
+      color: #0f172a;
+      box-shadow: 3px 3px 0 #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+    .rail-arrow:hover:not(:disabled) {
+      background: #0f172a;
+      color: #f5f5f4;
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #0f172a;
+    }
+    .rail-arrow:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    .rail-arrow:disabled { opacity: 0.28; cursor: not-allowed; box-shadow: none; }
+    @media (max-width: 640px) {
+      .rail-card { flex-basis: 78vw; width: 78vw; }
+      .rail-track { gap: 14px; }
+      .rail-controls { gap: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rail-card, .rail-card-cta, .rail-card-cta svg, .rail-arrow { transition: none; }
+    }
+  </style>
+
+  <!-- GSAP 3.13.0 core + plugins — single site-wide instance, loaded up front so
+       every script below (ScrollTrigger reveals, text hover, drag rail) can use it -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Draggable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/InertiaPlugin.min.js"></script>
+  <script>gsap.registerPlugin(ScrollTrigger, Draggable, InertiaPlugin);</script>
+</head>
+<body>
+
+  <!-- Skip to main content (C7) -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#334155] focus:text-white focus:rounded-lg focus:text-[14px] focus:font-medium">Skip to content</a>
+
+  <!-- ===== NAV ===== -->
+  <nav id="main-nav" aria-label="Main navigation" class="sticky top-0 z-50 bg-[#f5f5f4]">
+    <div class="max-w-[1200px] mx-auto px-6 h-14 flex items-center relative">
+      <!-- Logo -->
+      <a href="#" aria-label="Brand — back to top" class="flex items-center">
+        <img src="/public/PENNI_TEXT_LOGO_MONEY-Photoroom.svg" alt="Penni" width="890" height="264" class="h-7 w-auto block">
+      </a>
+      <!-- Nav links (centered, desktop only) -->
+      <div class="nav-links-wrap absolute left-1/2 -translate-x-1/2">
+        <ul role="list" class="flex items-center gap-2 list-none m-0 p-0">
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#work" class="nav-link">Work</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+      <!-- Hamburger button (mobile only) -->
+      <button id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" aria-hidden="true">
+      <div id="mobile-menu-inner">
+        <a href="#services" class="mob-link">Services</a>
+        <a href="#work" class="mob-link">Work</a>
+        <a href="#contact" class="mob-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" class="relative bg-[#f5f5f4] md:min-h-screen flex items-center py-12 md:py-16 px-6">
+    <div class="custom-shape-divider-top-1778743887">
+      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path>
+        <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="shape-fill"></path>
+        <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="shape-fill"></path>
+      </svg>
+    </div>
+    <div class="max-w-[1200px] mx-auto w-full">
+      <div class="flex flex-col md:flex-row items-center gap-16">
+
+        <!-- Left column -->
+        <div class="flex-1 max-w-[520px] flex flex-col">
+                  <p class="hero-animate font-base text-[11px] font-medium tracking-[0.12em] uppercase order-[-1] mb-3 text-[#a8a7a5]">Penni • Payroll services
+</p>
+          <!-- Headline -->
+          <h1 id="hero-heading" class="text-[#334155] mb-4 order-1 text-[clamp(48px,14vw,64px)] md:text-[70px] lg:text-[70px] leading-[0.99] font-black tracking-[-0.05em] whitespace-nowrap">
+            <span class="w">Payroll</span>
+            <span class="w">should</span>
+            <span class="w">be</span><br>
+            <span class="w trusted">trusted.</span>
+          </h1>
+
+          <!-- Subline -->
+          <p class="hero-animate font-normal text-[18px] text-[#334155] opacity-75 mb-6 max-w-[480px] order-2 leading-[1.6] tracking-[-0.01em]">
+         PENNI helps businesses strengthen every part of their payroll function, from strategy and advisory through to governance, compliance, risk, legislation, operating models, processes, systems, and team capability. PENNI exists to give businesses confidence that their people are paid correctly, right down to the last PENNI
+          </p>
+
+          <!-- CTA button -->
+          <div class="hero-animate order-3 self-start mb-8 md:mb-0">
+            <a href="#contact" class="btn-brutalist">Our Services</a>
+          </div>
+
+        </div>
+
+        <!-- Right column: coin-drop animation -->
+        <div class="hidden md:flex flex-1 items-center justify-center" aria-hidden="true">
+          <div id="coinStack" class="w-full max-w-[340px]" style="pointer-events:none;border-radius:16px;overflow:hidden;">
+            <svg id="coinStackSvg" xmlns="http://www.w3.org/2000/svg" style="display:block;"></svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+  /* jshint ignore:start */
+  (function () {
+    /* ── TUNABLE CONSTANTS ───────────────────────────── */
+    var COIN_COUNT   = 6;
+    var REF_RX       = 120;    /* x-radius at full scale              */
+    var REF_RY       = 34;     /* y-radius at full scale              */
+    var DEPTH        = 16;     /* side-wall height (unscaled px)      */
+    var STEP_RATIO   = 1.25;   /* centre-to-centre = RY × STEP_RATIO  */
+    var BOTTOM_PAD   = 26;     /* space below lowest coin side-wall   */
+    var TOP_PAD      = 24;     /* breathing room above highest coin   */
+    var FACE_COLOR   = '#9fe0c9';
+    var EDGE_COLOR   = '#5fae97';
+    var BG_COLOR     = '#0f3d36';
+    var DURATION     = 0.58;   /* seconds per coin drop               */
+    var STAGGER_D    = 0.16;   /* seconds between each coin's start   */
+    var EASE         = 'bounce.out';
+    /* ─────────────────────────────────────────────────── */
+
+    var wrap = document.getElementById('coinStack');
+    var svg  = document.getElementById('coinStackSvg');
+    if (!wrap || !svg || typeof gsap === 'undefined') return;
+
+    var reduced  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var activeTl = null;
+
+    function ns(tag) { return document.createElementNS('http://www.w3.org/2000/svg', tag); }
+
+    function build() {
+      var W = wrap.clientWidth;
+      if (!W) return;
+
+      /* Scale coins to fill column width; cap at 1× so they never exceed reference size */
+      var refColW = 2 * REF_RX + 40;          /* reference coin width + side padding */
+      var scale   = Math.min(1, W / refColW);
+      var RX      = REF_RX * scale;
+      var RY      = REF_RY * scale;
+      var depth   = DEPTH  * scale;
+      var step    = RY * STEP_RATIO;
+      var cx      = W / 2;
+      var H       = TOP_PAD + RY + (COIN_COUNT - 1) * step + RY + depth + BOTTOM_PAD;
+
+      svg.setAttribute('width',  W);
+      svg.setAttribute('height', H);
+      svg.setAttribute('overflow', 'hidden');
+
+      /* Clear previous render */
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      if (activeTl) { activeTl.kill(); activeTl = null; }
+
+      /* Background */
+      var bg = ns('rect');
+      bg.setAttribute('x', 0); bg.setAttribute('y', 0);
+      bg.setAttribute('width', W); bg.setAttribute('height', H);
+      bg.setAttribute('fill', BG_COLOR);
+      svg.appendChild(bg);
+
+      /* y-centre of coin i (i=0 = bottom of stack) */
+      function coinCY(i) {
+        return H - BOTTOM_PAD - RY - depth - i * step;
+      }
+
+      /*
+       * Side-wall path:
+       *   bottom arc of top ellipse (left → right, sweep=0 = CCW = goes through cy+RY)
+       *   → right side wall down by depth
+       *   → bottom arc of bottom ellipse (right → left, sweep=1 = CW = goes through cy+depth+RY)
+       *   → left side wall closes back to start
+       * Face ellipse painted on top covers its own interior (cy±RY), leaving only the
+       * DEPTH-tall crescent below (cy+RY to cy+depth+RY) visible as the coin edge.
+       *
+       * SVG arc sweep convention (y-axis points down):
+       *   sweep=0 (CCW): left→right passes through the BOTTOM arc (cy+RY) ✓
+       *   sweep=1 (CW):  right→left passes through the BOTTOM arc (cy+depth+RY) ✓
+       */
+      function wallPath(i) {
+        var cy = coinCY(i);
+        return [
+          'M', cx - RX, cy,
+          'A', RX, RY, 0, 0, 0, cx + RX, cy,
+          'L', cx + RX, cy + depth,
+          'A', RX, RY, 0, 0, 1, cx - RX, cy + depth,
+          'Z'
+        ].join(' ');
+      }
+
+      /* Build coins bottom-first so each higher coin paints over the one below */
+      var groups = [];
+      for (var i = 0; i < COIN_COUNT; i++) {
+        var g    = ns('g');
+        var wall = ns('path');
+        wall.setAttribute('d',    wallPath(i));
+        wall.setAttribute('fill', EDGE_COLOR);
+        g.appendChild(wall);
+
+        var face = ns('ellipse');
+        face.setAttribute('cx',   cx);
+        face.setAttribute('cy',   coinCY(i));
+        face.setAttribute('rx',   RX);
+        face.setAttribute('ry',   RY);
+        face.setAttribute('fill', FACE_COLOR);
+        g.appendChild(face);
+
+        svg.appendChild(g);
+        groups.push(g);
+      }
+
+      /* Reduced-motion: stack already visible at rest, nothing more to do */
+      if (reduced) return;
+
+      /*
+       * Drop animation — each coin starts above the SVG viewport (negative y)
+       * and falls to its rest position with bounce easing.
+       * startY is the translateY offset that places the coin's bottom edge
+       * just above y=0 (the SVG viewport top).
+       */
+      activeTl = gsap.timeline();
+      groups.forEach(function (g, i) {
+        var startY = -(coinCY(i) + RY + depth + TOP_PAD);
+        activeTl.from(g, {
+          y:        startY,
+          duration: DURATION,
+          ease:     EASE,
+        }, i * STAGGER_D);
+      });
+    }
+
+    build();
+
+    /* Re-snap on resize */
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(build, 100);
+    });
+  }());
+  /* jshint ignore:end */
+  </script>
+
+  <!-- ===== TRUST STATS ===== -->
+  <section id="trust-stats" class="relative bg-[#1e293b] py-16 md:py-20">
+    <div aria-hidden="true" class="absolute top-0 left-0 w-full overflow-hidden leading-[0]">
+      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-[calc(150%_+_1.3px)] h-[73px]">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#f5f5f4"/>
+      </svg>
+    </div>
+    <div class="max-w-4xl mx-auto px-6 relative z-[1]">
+      <div class="grid grid-cols-3 text-center">
+
+        <div class="flex flex-col items-center border-r border-white/10 px-2 md:px-8" data-stat-col>
+          <div class="flex items-baseline gap-0.5 md:gap-1">
+            <span class="text-3xl md:text-5xl lg:text-6xl font-black text-white leading-none" data-count="25">25</span>
+            <span class="text-xl md:text-3xl lg:text-4xl font-black text-orange-400 leading-none">+</span>
+          </div>
+          <p class="mt-1 md:mt-3 text-[10px] md:text-xs text-white/50 tracking-widest uppercase">Years of Experience</p>
+        </div>
+
+        <div class="flex flex-col items-center border-r border-white/10 px-2 md:px-8" data-stat-col>
+          <div class="flex items-baseline gap-0.5 md:gap-1">
+            <span class="text-3xl md:text-5xl lg:text-6xl font-black text-white leading-none" data-count="614">614</span>
+            <span class="text-xl md:text-3xl lg:text-4xl font-black text-orange-400 leading-none">+</span>
+          </div>
+          <p class="mt-1 md:mt-3 text-[10px] md:text-xs text-white/50 tracking-widest uppercase">Payroll Teams Supported</p>
+        </div>
+
+        <div class="flex flex-col items-center px-2 md:px-8" data-stat-col>
+          <div class="flex items-baseline gap-0.5 md:gap-1">
+            <span class="text-3xl md:text-5xl lg:text-6xl font-black text-white leading-none" data-count="15">15</span>
+            <span class="text-xl md:text-3xl lg:text-4xl font-black text-orange-400 leading-none">m+</span>
+          </div>
+          <p class="mt-1 md:mt-3 text-[10px] md:text-xs text-white/50 tracking-widest uppercase">Dollars Remediated</p>
+        </div>
+
+      </div>
+    </div>
+    <div aria-hidden="true" class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] rotate-180">
+      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-[calc(138%_+_1.3px)] h-[80px]">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#fafafa"/>
+      </svg>
+    </div>
+  </section>
+  <script>
+  (function () {
+    var section = document.getElementById('trust-stats');
+    if (!section) return;
+
+    var cols = Array.from(section.querySelectorAll('[data-stat-col]'));
+    var counts = Array.from(section.querySelectorAll('[data-count]'));
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reduced) {
+      cols.forEach(function (col, i) {
+        col.style.opacity = '0';
+        col.style.transform = 'translateY(16px)';
+        col.style.transition = 'opacity 0.6s ease ' + (i * 0.1) + 's, transform 0.6s ease ' + (i * 0.1) + 's';
+      });
+    }
+
+    function easeOutQuad(t) { return t * (2 - t); }
+
+    function animateCount(el, target, duration) {
+      var start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        var t = Math.min((ts - start) / duration, 1);
+        el.textContent = Math.round(easeOutQuad(t) * target);
+        if (t < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(step);
+    }
+
+    var fired = false;
+    var observer = new IntersectionObserver(function (entries) {
+      if (fired || !entries[0].isIntersecting) return;
+      fired = true;
+      observer.disconnect();
+
+      if (!reduced) {
+        cols.forEach(function (col) {
+          col.style.opacity = '1';
+          col.style.transform = 'translateY(0)';
+        });
+      }
+
+      counts.forEach(function (el) {
+        if (reduced) {
+          el.textContent = el.dataset.count;
+        } else {
+          animateCount(el, parseInt(el.dataset.count, 10), 1500);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    observer.observe(section);
+  })();
+  </script>
+
+  <!-- ===== WORK ===== -->
+  <section id="services" class="relative bg-[#fafafa] py-24 px-10 sm:px-6">
+    <div class="max-w-[1100px] mx-auto">
+      <div class="flex flex-col gap-16">
+
+        <!-- Services -->
+        <div id="servicesCol">
+          <h2 class="col-heading">Our Services</h2>
+
+          <div class="svc-widget" id="svcWidget">
+
+            <!-- Desktop tab nav -->
+            <nav class="svc-nav" aria-label="Services" role="tablist">
+              <button class="svc-nav-tab" role="tab" aria-selected="true" aria-controls="svc0" data-idx="0">
+                <span class="svc-nav-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 3L1 7l3.5 4"/><path d="M9.5 3L13 7l-3.5 4"/><path d="M8.5 2l-3 10"/>
+                  </svg>
+                </span>
+                <span class="svc-nav-label">Payroll Audit + Remediation</span>
+              </button>
+              <button class="svc-nav-tab" role="tab" aria-selected="false" aria-controls="svc1" data-idx="1">
+                <span class="svc-nav-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 10.5L9.5 3L12 5.5L4.5 13L1 13Z"/><path d="M8 4.5L10.5 7"/>
+                  </svg>
+                </span>
+                <span class="svc-nav-label">Project Implementation</span>
+              </button>
+              <button class="svc-nav-tab" role="tab" aria-selected="false" aria-controls="svc2" data-idx="2">
+                <span class="svc-nav-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="8" width="3" height="5"/><rect x="5.5" y="5" width="3" height="8"/><rect x="10" y="2" width="3" height="11"/>
+                  </svg>
+                </span>
+                <span class="svc-nav-label">Operating Model</span>
+              </button>
+              <button class="svc-nav-tab" role="tab" aria-selected="false" aria-controls="svc3" data-idx="3">
+                <span class="svc-nav-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="5" cy="4.5" r="2.5"/><path d="M1 13c0-2.21 1.79-4 4-4s4 1.79 4 4"/><path d="M10 2.5c1.38 0 2.5 1.12 2.5 2.5S11.38 7.5 10 7.5"/><path d="M12.5 13c0-1.93-1.12-3.5-2.5-3.5"/>
+                  </svg>
+                </span>
+                <span class="svc-nav-label">Emergency Payroll</span>
+              </button>
+              <button class="svc-nav-tab" role="tab" aria-selected="false" aria-controls="svc4" data-idx="4">
+                <span class="svc-nav-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 1L1 4.5l6 3.5 6-3.5L7 1z"/><path d="M1 4.5V9"/><path d="M3.5 6v4c0 1 1.5 2 3.5 2s3.5-1 3.5-2V6"/>
+                  </svg>
+                </span>
+                <span class="svc-nav-label">Training + Mentorship</span>
+              </button>
+            </nav>
+
+            <!-- Panels (desktop) / Accordion items (mobile) -->
+            <div class="svc-items">
+
+              <div class="svc-item is-active" id="svc0" role="tabpanel">
+                <button class="svc-acc-btn" aria-expanded="false">
+                  <span class="svc-acc-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4.5 3L1 7l3.5 4"/><path d="M9.5 3L13 7l-3.5 4"/><path d="M8.5 2l-3 10"/>
+                    </svg>
+                  </span>
+                  <span class="svc-acc-title-text">Payroll Audit + Remediation + Rectification</span>
+                  <svg class="svc-acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+                </button>
+                <div class="svc-body">
+                  <div class="svc-body-inner">
+                    <h3 class="svc-panel-title">Payroll Audit + Remediation + Rectification</h3>
+                    <p>Payroll is complex, and when issues arise, the consequences can be significant.</p>
+                    <p>PENNI provides independent payroll audit services, delivering detailed payroll compliance reviews across your systems, processes and controls. We identify underpayments, overpayments and areas of payroll risk, helping you understand exactly where issues may exist. We also support remediation and rectification, including risk quantification, back pay calculations and implementing the right controls to ensure issues are resolved and do not reoccur.</p>
+                    <p>Our focus is to provide clarity, confidence and a clear path forward, so your payroll function is accurate, compliant and built for long-term success.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="svc-item" id="svc1" role="tabpanel">
+                <button class="svc-acc-btn" aria-expanded="false">
+                  <span class="svc-acc-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 10.5L9.5 3L12 5.5L4.5 13L1 13Z"/><path d="M8 4.5L10.5 7"/>
+                    </svg>
+                  </span>
+                  <span class="svc-acc-title-text">Payroll Project Implementation</span>
+                  <svg class="svc-acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+                </button>
+                <div class="svc-body">
+                  <div class="svc-body-inner">
+                    <h3 class="svc-panel-title">Payroll Project Implementation</h3>
+                    <p>Implementing or upgrading payroll and workforce systems is complex, with multiple moving parts across systems, processes and people.</p>
+                    <p>PENNI provides payroll project implementation support across all project streams, ensuring your payroll function is represented, structured and set up for success from day one. We work alongside internal teams and vendors to provide independent payroll assurance throughout the delivery lifecycle. Our support spans planning, design, testing and delivery, including go-live readiness and transition to BAU, ensuring payroll accuracy and compliance are maintained at every stage.</p>
+                    <p>We also bring deep experience across leading workforce management systems, including UKG and WorkDay, supporting organisations through implementations, upgrades and system optimisation.</p>
+                    <p>Our focus is to deliver structured, well-governed projects that minimise risk and ensure a smooth, confident go-live.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="svc-item" id="svc2" role="tabpanel">
+                <button class="svc-acc-btn" aria-expanded="false">
+                  <span class="svc-acc-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="1" y="8" width="3" height="5"/><rect x="5.5" y="5" width="3" height="8"/><rect x="10" y="2" width="3" height="11"/>
+                    </svg>
+                  </span>
+                  <span class="svc-acc-title-text">Operating Model + Process Excellence</span>
+                  <svg class="svc-acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+                </button>
+                <div class="svc-body">
+                  <div class="svc-body-inner">
+                    <h3 class="svc-panel-title">Operating Model + Process Excellence</h3>
+                    <p>A well-designed payroll operating model is critical to ensuring accuracy, efficiency and long-term compliance.</p>
+                    <p>PENNI supports organisations in reviewing and optimising their payroll operating model, including team structure, processes, controls and ways of working. We assess how your payroll function is set up today, identifying gaps, inefficiencies and areas of risk. Our approach focuses on building clear, structured processes and governance frameworks that support consistency, reduce manual effort and minimise errors. We work closely with teams to streamline workflows, improve system utilisation and ensure responsibilities are clearly defined across the payroll function.</p>
+                    <p>Whether you are evolving your payroll function, preparing for system change or looking to improve performance, we help create scalable, sustainable models that support long-term success.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="svc-item" id="svc3" role="tabpanel">
+                <button class="svc-acc-btn" aria-expanded="false">
+                  <span class="svc-acc-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="5" cy="4.5" r="2.5"/><path d="M1 13c0-2.21 1.79-4 4-4s4 1.79 4 4"/><path d="M10 2.5c1.38 0 2.5 1.12 2.5 2.5S11.38 7.5 10 7.5"/><path d="M12.5 13c0-1.93-1.12-3.5-2.5-3.5"/>
+                    </svg>
+                  </span>
+                  <span class="svc-acc-title-text">Emergency Payroll Management</span>
+                  <svg class="svc-acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+                </button>
+                <div class="svc-body">
+                  <div class="svc-body-inner">
+                    <h3 class="svc-panel-title">Emergency Payroll Management</h3>
+                    <p>When payroll functions come under pressure, the impact can be immediate and significant. Errors, compliance risks, and overwhelmed teams can quickly escalate if not properly addressed.</p>
+                    <p>PENNI provides Emergency Payroll Management support, deploying experienced payroll professionals into your business to stabilise, control and uplift your payroll function when it's needed most.</p>
+                    <p>We step in quickly to assess the current state of your payroll, identify critical issues and implement immediate controls to restore accuracy and confidence. From resolving backlogs and compliance concerns to supporting teams under strain, our focus is on regaining control and reducing risk.
+                    Beyond short-term fixes, we work to strengthen processes, improve governance and set your payroll function up for stability moving forward. Once the function is operating effectively and sustainably, we transition out, leaving behind a more controlled, resilient payroll environment.
+                    </p>
+                    <p>Whether you're facing unexpected gaps, system challenges or operational disruption, PENNI provides the expertise to step in, steady the function and get it back on track.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="svc-item" id="svc4" role="tabpanel">
+                <button class="svc-acc-btn" aria-expanded="false">
+                  <span class="svc-acc-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 1L1 4.5l6 3.5 6-3.5L7 1z"/><path d="M1 4.5V9"/><path d="M3.5 6v4c0 1 1.5 2 3.5 2s3.5-1 3.5-2V6"/>
+                    </svg>
+                  </span>
+                  <span class="svc-acc-title-text">Payroll Training + Mentorship</span>
+                  <svg class="svc-acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+                </button>
+                <div class="svc-body">
+                  <div class="svc-body-inner">
+                    <h3 class="svc-panel-title">Payroll Training + Mentorship</h3>
+                    <p>Strong payroll outcomes rely on knowledgeable, confident teams who understand both the technical and operational complexity of payroll.</p>
+                    <p>PENNI provides targeted payroll training tailored to your specific payroll environment, systems and operating model. We work with organisations to upskill payroll teams, leaders and new starters, ensuring they have the knowledge and confidence to manage payroll accurately and compliantly.</p>
+                    <p>We have supported a range of organisations through tailored training programs, helping teams strengthen capability, improve decision-making and better navigate day-to-day payroll challenges.</p>
+                    <p>Our approach goes beyond one-off training sessions. We offer ongoing mentorship and support, building internal capability and creating teams that are equipped to manage complexity with confidence.</p>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /svc-items -->
+          </div><!-- /svc-widget -->
+        </div>
+
+        <!-- Penni in practice -->
+        <div class="flex flex-col md:flex-row gap-12 md:gap-24 items-center">
+
+          <!-- Left: text -->
+          <div class="flex-1">
+            <h2 class="col-heading">Why choose PENNI?</h2>
+            <p class="text-[16px] text-[#334155] opacity-80 leading-[1.7] mb-4">PENNI knows the framework for building trusted payroll. With over 25 years of combined experience, we've built large-scale payroll teams, delivered over $15 million in compliance remediation programs, and implemented enterprise systems including UKG, Workday, and Chris21.</p>
+            <p class="text-[16px] text-[#334155] opacity-80 leading-[1.7] mb-4">We support businesses of all sizes, from local teams to global organisations across FMCG, healthcare, retail, hospitality and logistics.</p>
+            <p class="text-[16px] text-[#334155] opacity-80 leading-[1.7] mb-4">Our experience covers every stage of payroll delivery, from system implementation and process design to building payroll capability through tailored training, ensuring accuracy and compliance every step of the way.</p>
+            <p class="text-[16px] text-[#334155] opacity-80 leading-[1.7]">At PENNI, our mission is simple: to help businesses achieve seamless payroll delivery, strong compliance, and sustainable processes. No matter how complex the challenge.</p>
+          </div>
+
+          <!-- Right: image -->
+          <div class="flex-1 w-full">
+            <img src="/assets/images/Penni+in+practice.webp" alt="Penni in practice" width="800" height="600" loading="lazy" class="w-full h-auto rounded-xl object-cover">
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+    <div aria-hidden="true" class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] rotate-180">
+      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-[calc(133%_+_1.3px)] h-[45px]">
+        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="#f5f5f4"/>
+        <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="#f5f5f4"/>
+        <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="#f5f5f4"/>
+      </svg>
+    </div>
+  </section>
+  <script>
+  /* jshint ignore:start */
+  (function () {
+    var widget = document.getElementById('svcWidget');
+    if (!widget) return;
+
+    var tabs    = Array.from(widget.querySelectorAll('.svc-nav-tab'));
+    var items   = Array.from(widget.querySelectorAll('.svc-item'));
+    var accBtns = Array.from(widget.querySelectorAll('.svc-acc-btn'));
+
+    function isDesktop() { return window.matchMedia('(min-width: 768px)').matches; }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+        items.forEach(function (it) { it.classList.remove('is-active'); });
+        tab.setAttribute('aria-selected', 'true');
+        items[i].classList.add('is-active');
+      });
+    });
+
+    accBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (isDesktop()) return;
+        var item   = btn.closest('.svc-item');
+        var isOpen = item.classList.contains('is-open');
+        items.forEach(function (it) {
+          it.classList.remove('is-open');
+          it.querySelector('.svc-acc-btn').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    window.matchMedia('(min-width: 768px)').addEventListener('change', function (e) {
+      if (e.matches) {
+        if (!items.some(function (it) { return it.classList.contains('is-active'); })) {
+          items[0].classList.add('is-active');
+          tabs[0].setAttribute('aria-selected', 'true');
+        }
+        items.forEach(function (it) { it.classList.remove('is-open'); });
+        accBtns.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      }
+    });
+  }());
+  /* jshint ignore:end */
+  </script>
+
+  <!-- ===== WORK ===== -->
+  <section id="work" class="bg-[#f5f5f4] py-24 px-6">
+    <div class="max-w-[1100px] mx-auto">
+
+      <h2 class="col-heading">Work</h2>
+
+      <div class="rail" id="rail" role="group" aria-roledescription="carousel" aria-label="Selected projects" tabindex="0">
+        <div class="rail-viewport" id="railViewport">
+          <div class="rail-track" id="railTrack"></div>
+        </div>
+
+        <div class="rail-controls">
+          <div class="rail-scrub" aria-hidden="true">
+            <div class="rail-scrub-fill" id="railFill"></div>
+            <div class="rail-scrub-knob" id="railKnob"></div>
+          </div>
+          <div class="rail-controls-right">
+            <span class="rail-counter" id="railCounter" aria-live="polite">01 — 05</span>
+            <div class="rail-arrows">
+              <button class="rail-arrow" id="railPrev" type="button" aria-label="Previous project">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+              </button>
+              <button class="rail-arrow" id="railNext" type="button" aria-label="Next project">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== ABOUT + CONTACT ===== -->
+  <section class="grain-section relative bg-[#f5f5f4] py-24 px-6">
+    <div id="about-contact-row" class="max-w-[1200px] mx-auto flex flex-col md:flex-row gap-16 md:gap-24 relative z-[1]">
+
+      <!-- Left: Photo + quote -->
+      <div class="flex-1 flex flex-col sm:flex-row items-center sm:items-start gap-8">
+
+        <!-- Square photo with green offset block -->
+        <div class="relative pb-[10px] pr-[10px] flex-shrink-0">
+          <div class="absolute bottom-0 right-0 w-[140px] h-[140px] bg-[#2563eb]"></div>
+          <img
+            src="/public/placeholder-avatar.svg"
+            alt="Profile photo placeholder"
+            width="150"
+            height="150"
+            loading="lazy"
+            class="relative z-10 w-[150px] h-[150px] object-cover block shadow-[0_6px_24px_rgba(51,65,85,0.14)]"
+          >
+        </div>
+
+        <!-- Text -->
+        <div class="flex flex-col justify-center items-center sm:items-start pt-1">
+          <p class="font-playfair font-medium text-[12px] tracking-[0.12em] uppercase text-[#2563eb] mb-3 text-center sm:text-left">About Me</p>
+          <p class="font-normal text-[17px] text-[#000000] leading-[1.75] max-w-full sm:max-w-[300px] text-center sm:text-left">A short bio goes here. Use two or three sentences to introduce yourself or your team, what you focus on, and the value you bring. Replace this placeholder with your own words.</p>
+        </div>
+
+      </div>
+
+      <!-- Right: Contact -->
+      <div id="contact" class="flex-1">
+        <h2 class="col-heading">Contact</h2>
+        <p class="font-medium text-[17px] text-[#334155] opacity-60 leading-[1.7] mb-10">A short contact prompt goes here. Invite visitors to get in touch and tell them what to expect when they do.
+        <br/>My email is <strong>you@example.com</strong>
+        </p>
+        <button class="btn-brutalist w-full" id="emailPill" type="button" aria-label="Copy email address">
+          Click to copy email
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-[#1e293b]">
+    <div class="max-w-[1200px] mx-auto px-6 pt-16 pb-10">
+
+      <!-- Main row -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-10 pb-12 border-b border-white/10">
+
+        <!-- Left: logo + identity -->
+        <div class="flex items-center gap-4">
+          <img src="/public/PENNI_TEXT_LOGO_MONEY-Photoroom.svg" alt="Penni" width="890" height="264" loading="lazy" class="h-8 w-auto block">
+          <div>
+            <p class="font-base font-medium text-[18px] text-white tracking-[-0.02em] leading-none mb-[6px]">Your Name</p>
+            <p class="font-base text-[13px] text-white/40 leading-none">Your Role &nbsp;·&nbsp; Location</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="flex flex-col md:flex-row justify-between items-center gap-2 pt-6">
+        <p class="font-base text-[12px] text-white/25">© Your Name. All rights reserved.</p>
+        <p class="font-base text-[12px] text-white/20">Footer note goes here.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Email button — copy to clipboard
+    (function () {
+      var pill = document.getElementById('emailPill');
+      if (!pill) return;
+      function doCopy() {
+        navigator.clipboard.writeText('you@example.com').then(function () {
+          pill.textContent = 'Copied!';
+          setTimeout(function () { pill.textContent = 'Click to copy email'; }, 2000);
+        });
+      }
+      pill.addEventListener('click', doCopy);
+    })();
+
+    // Mobile hamburger menu
+    (function () {
+      var btn = document.getElementById('hamburger');
+      var menu = document.getElementById('mobile-menu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', function () {
+        var open = btn.classList.toggle('open');
+        menu.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+        menu.setAttribute('aria-hidden', !open);
+      });
+      menu.querySelectorAll('.mob-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          btn.classList.remove('open');
+          menu.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          menu.setAttribute('aria-hidden', 'true');
+        });
+      });
+    })();
+
+    // Nav border on scroll
+    (function () {
+      var nav = document.getElementById('main-nav');
+      if (!nav) return;
+      function update() { nav.classList.toggle('nav-scrolled', window.scrollY > 0); }
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+
+  </script>
+
+  <!-- Lenis smooth-scroll lib (GSAP + plugins are loaded in <head>) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+
+  <!-- Lenis smooth scroll — desktop (pointer: fine) only -->
+  <script>
+  (function () {
+    // Only activate on real desktop: precise pointer (mouse/trackpad) + hover support.
+    // Touch devices (iOS, Android, tablets) fail (pointer: fine) and never reach this code.
+    if (!window.matchMedia('(pointer: fine) and (hover: hover)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (typeof Lenis === 'undefined') return;
+
+    // Disable native CSS smooth scrolling — Lenis owns it on desktop.
+    document.documentElement.style.scrollBehavior = 'auto';
+
+    var lenis = new Lenis({
+      duration: 1.2,
+      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      smoothTouch: false,
+    });
+
+    // Keep GSAP ScrollTrigger in sync with Lenis scroll position.
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    // Route all anchor clicks through Lenis so smooth scroll is consistent.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var hash = a.getAttribute('href');
+      if (hash === '#') { e.preventDefault(); lenis.scrollTo(0); return; }
+      var target = document.querySelector(hash);
+      if (!target) return;
+      e.preventDefault();
+      // -64 matches the existing scroll-margin-top on section targets.
+      lenis.scrollTo(target, { offset: -64 });
+    });
+  })();
+  </script>
+
+  <script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduce) {
+      gsap.set('.w', { opacity: 1, y: 0 });
+      gsap.set('.trusted', { backgroundPosition: '0% 0' });
+    } else {
+      var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      tl.set('.w', { opacity: 0, y: 28 })
+        .set('.trusted', { backgroundPosition: '100% 0' })
+        .to('.w', { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 })                                   // words fade up, staggered
+        .to('.trusted', { backgroundPosition: '0% 0', duration: 1.0, ease: 'power2.inOut' }, '-=0.55'); // shimmer sweep
+    }
+  })();
+  </script>
+
+  <!-- ===== WORK DRAG RAIL ===== -->
+  <script>
+  (function () {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const viewport = document.getElementById('railViewport');
+    const track    = document.getElementById('railTrack');
+    const region   = document.getElementById('rail');
+    const prevBtn  = document.getElementById('railPrev');
+    const nextBtn  = document.getElementById('railNext');
+    const fillEl   = document.getElementById('railFill');
+    const knobEl   = document.getElementById('railKnob');
+    const counter  = document.getElementById('railCounter');
+    if (!viewport || !track) return;
+
+    // ── Data: 5 placeholder projects ──
+    const projects = [
+      { title: 'Project One',   blurb: 'A short description of this project goes here. Note what it is and the outcome.', tags: ['Tag', 'Tag', 'Tag'],        url: 'https://example.com/project-1', thumb: "url('/public/project%20images/placeholder-project-1.svg') center/cover no-repeat" },
+      { title: 'Project Two',   blurb: 'A short description of this project goes here. One or two sentences is plenty.',  tags: ['Tag', 'Tag', 'Tag'],        url: 'https://example.com/project-2', thumb: "url('/public/project%20images/placeholder-project-2.svg') center/cover no-repeat" },
+      { title: 'Project Three', blurb: 'A short description of this project goes here. Mention the role you played.',      tags: ['Tag', 'Tag', 'Tag'],        url: 'https://example.com/project-3', thumb: "url('/public/project%20images/placeholder-project-3.svg') center/cover no-repeat" },
+      { title: 'Project Four',  blurb: 'A short description of this project goes here. Keep the tone consistent.',         tags: ['Tag', 'Tag', 'Tag', 'Tag'], url: 'https://example.com/project-4', thumb: "url('/public/project%20images/placeholder-project-4.svg') center/cover no-repeat" },
+      { title: 'Project Five',  blurb: 'A short description of this project goes here.',                                   tags: ['Tag', 'Tag'],               url: 'https://example.com/project-5', thumb: 'linear-gradient(135deg,#475569 0%,#334155 100%)' },
+    ];
+
+    const total = projects.length;
+    const pad   = (n) => String(n).padStart(2, '0');
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+    const arrowSVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>';
+
+    // ── Build cards ── each card is one <a>; the whole card is the link.
+    const cards = projects.map((p, i) => {
+      const a = document.createElement('a');
+      a.className = 'rail-card';
+      a.href = p.url;                 // real href = keyboard / middle-click / no-JS fallback
+      a.dataset.url = p.url;          // canonical target read by the click handler
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.draggable = false;            // stop the browser's native link-drag hijacking the pan
+      a.setAttribute('aria-label', p.title + ' — view project (opens in a new tab)');
+      a.innerHTML =
+        '<div class="rail-card-thumb" style="--thumb:' + p.thumb + '">' +
+          '<ul class="rail-card-tags">' + p.tags.map((t) => '<li>' + t + '</li>').join('') + '</ul>' +
+        '</div>' +
+        '<div class="rail-card-body">' +
+          '<h3 class="rail-card-title">' + p.title + '</h3>' +
+          '<div class="rail-card-blurb">' + p.blurb + '</div>' +
+          '<span class="rail-card-cta">View Project ' + arrowSVG + '</span>' +
+        '</div>';
+      track.appendChild(a);
+      return a;
+    });
+
+    // ── Geometry: snap points + drag bounds ──────────────────────────────
+    // snapPoints[i] = the track x-translate at which card i rests at the left
+    // gutter. maxX (0) is the start; minX is the furthest left the track can go
+    // before its right edge reaches the viewport's right edge.
+    let snapPoints = [];   // one x-target per card (duplicates at the clamped end)
+    let stops = [];        // distinct reachable positions for arrow/keyboard stepping
+    let minX = 0, maxX = 0;
+    let index = 0;
+
+    function measure() {
+      const trackLeft = track.getBoundingClientRect().left;
+      // A card's layout offset inside the track = its rect.left minus the track's.
+      // Both shift together under the track's transform, so this is transform-
+      // independent — a stable layout coordinate we can negate into an x target.
+      const lefts = cards.map((c) => c.getBoundingClientRect().left - trackLeft);
+      const base = lefts.length ? lefts[0] : 0;   // normalise so card 0 rests at x = 0
+      maxX = 0;
+      minX = Math.min(0, viewport.clientWidth - track.scrollWidth);
+      // Clamp every target into [minX, 0]: cards past the end collapse onto minX
+      // so the last reachable snap shows the final cards flush to the right edge.
+      snapPoints = lefts.map((left) => clamp(-(left - base), minX, maxX));
+      // When the viewport shows several cards, the trailing ones share the minX
+      // position. Collapse equal targets into distinct "stops" so the arrows step
+      // through real positions instead of stalling on a dead repeat.
+      stops = [];
+      snapPoints.forEach((p) => {
+        if (!stops.length || Math.abs(stops[stops.length - 1] - p) > 0.5) stops.push(p);
+      });
+    }
+
+    // Nearest snap x to a proposed x — used by InertiaPlugin's throw and arrows.
+    function nearestSnap(x) {
+      let best = snapPoints[0], bd = Infinity;
+      for (const p of snapPoints) {
+        const d = Math.abs(p - x);
+        if (d < bd) { bd = d; best = p; }
+      }
+      return best;
+    }
+    function nearestIndex(x) {            // leftmost card at the gutter → the counter
+      let best = 0, bd = Infinity;
+      snapPoints.forEach((p, i) => {
+        const d = Math.abs(p - x);
+        if (d < bd) { bd = d; best = i; }
+      });
+      return best;
+    }
+    function currentStop(x) {             // which distinct stop we're sitting on
+      let best = 0, bd = Infinity;
+      stops.forEach((p, i) => {
+        const d = Math.abs(p - x);
+        if (d < bd) { bd = d; best = i; }
+      });
+      return best;
+    }
+
+    // ── Live UI: scrubber fill/knob, counter, arrow disabled states ──
+    function updateUI(x) {
+      const progress = (minX === 0) ? 0 : clamp(x / minX, 0, 1); // [minX,0] → [1,0]
+      fillEl.style.width = (progress * 100) + '%';
+      knobEl.style.left  = (progress * 100) + '%';
+      index = nearestIndex(x);
+      counter.textContent = pad(index + 1) + ' — ' + pad(total);
+      // Disable on real reachability (scroll position), not raw card index, so the
+      // arrows can't end up enabled-but-dead at the clamped end of a wide rail.
+      const si = currentStop(x);
+      prevBtn.disabled = si <= 0;
+      nextBtn.disabled = si >= stops.length - 1;
+    }
+
+    const getX = () => gsap.getProperty(track, 'x');
+
+    // ── Draggable + inertia ──────────────────────────────────────────────
+    let dragMoved = false;   // DRAG-vs-CLICK guard flag
+    let pressX = 0;
+    let draggable = null;
+    let hintTl = null;
+
+    function buildDraggable() {
+      draggable = Draggable.create(track, {
+        type: 'x',
+        inertia: !reduced,                 // flick momentum (off under reduced-motion)
+        edgeResistance: 0.9,               // elastic pull past the ends
+        dragClickables: true,              // let genuine clicks reach the card link
+        minimumMovement: 6,
+        cursor: 'grab',
+        activeCursor: 'grabbing',
+        bounds: { minX: minX, maxX: maxX },
+        // InertiaPlugin lands the throw on the nearest card position.
+        snap: reduced ? false : { x: (value) => nearestSnap(value) },
+        onPress: function () {
+          if (hintTl) { hintTl.kill(); hintTl = null; }
+          pressX = this.x;
+          dragMoved = false;
+          viewport.classList.add('is-dragging');
+        },
+        onDrag: function () {
+          // DRAG-vs-CLICK GUARD: only flag a real drag once the pointer travels
+          // past the threshold; below it, the release is treated as a true click.
+          if (Math.abs(this.x - pressX) > 6) dragMoved = true;
+          updateUI(this.x);
+        },
+        onThrowUpdate: function () { updateUI(this.x); },
+        onThrowComplete: function () { updateUI(this.x); },
+        onDragEnd: function () {
+          viewport.classList.remove('is-dragging');
+          if (reduced) {
+            // No inertia/throw: jump straight onto the nearest card.
+            const target = nearestSnap(this.x);
+            gsap.set(track, { x: target });
+            this.update();
+            updateUI(target);
+          }
+        },
+        onRelease: function () { viewport.classList.remove('is-dragging'); }
+      })[0];
+    }
+
+    // Whole card opens its link — but only on a genuine click, never after a drag.
+    cards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (dragMoved) { dragMoved = false; return; } // swallow the post-drag click
+        window.open(card.dataset.url, '_blank', 'noopener');
+      });
+      // Keyboard activation is never a drag — clear the flag so Enter/Space open.
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') dragMoved = false;
+      });
+    });
+
+    // ── Arrow + keyboard navigation between card positions ──
+    function goToStop(si) {
+      si = clamp(si, 0, stops.length - 1);
+      const target = stops[si];
+      if (reduced) {
+        gsap.set(track, { x: target });
+      } else {
+        gsap.to(track, {
+          x: target, duration: 0.6, ease: 'power3.out',
+          onUpdate: () => updateUI(getX())
+        });
+      }
+      if (draggable) draggable.update(); // keep Draggable's internal x in sync
+      updateUI(target);
+    }
+
+    prevBtn.addEventListener('click', () => goToStop(currentStop(getX()) - 1));
+    nextBtn.addEventListener('click', () => goToStop(currentStop(getX()) + 1));
+
+    // Left/Right arrow keys move between cards when focus is inside the rail region.
+    region.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); goToStop(currentStop(getX()) - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goToStop(currentStop(getX()) + 1); }
+    });
+
+    // ── Recompute geometry on resize (debounced) ──
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const si = currentStop(getX());
+        measure();
+        if (draggable) draggable.applyBounds({ minX: minX, maxX: maxX });
+        const target = stops[clamp(si, 0, stops.length - 1)];
+        gsap.set(track, { x: target });
+        if (draggable) draggable.update();
+        updateUI(target);
+      }, 150);
+    });
+
+    // ── Init ──
+    measure();
+    buildDraggable();
+    updateUI(0);
+
+    // One-time "this is draggable" hint: nudge sideways once, then settle back.
+    if (!reduced && minX < 0) {
+      hintTl = gsap.timeline({ delay: 0.7 })
+        .to(track, { x: -34, duration: 0.5, ease: 'power2.out', onUpdate: () => updateUI(getX()) })
+        .to(track, { x: 0, duration: 0.8, ease: 'elastic.out(1, 0.55)',
+          onUpdate: () => updateUI(getX()),
+          onComplete: () => { if (draggable) draggable.update(); }
+        });
+    }
+  })();
+  </script>
+</body>
+</html>

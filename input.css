@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --font-base: 'OverusedGrotesk', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+  --font-lora: 'Lora', serif;
+}
