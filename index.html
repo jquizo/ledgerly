@@ -639,7 +639,7 @@
        * startY is the translateY offset that places the coin's bottom edge
        * just above y=0 (the SVG viewport top).
        */
-      activeTl = gsap.timeline({ delay: 1 });
+      activeTl = gsap.timeline({ delay: 2 });
       groups.forEach(function (g, i) {
         var startY = -(coinCY(i) + RY + depth + TOP_PAD);
         activeTl.from(g, {
