@@ -588,6 +588,26 @@
         face.setAttribute('fill', FACE_COLOR);
         g.appendChild(face);
 
+        if (i === COIN_COUNT - 1) {
+          var labelG = ns('g');
+          var yScale = RY / RX;
+          labelG.setAttribute('transform',
+            'translate(' + cx + ',' + coinCY(i) + ') scale(1,' + yScale + ')'
+          );
+          var label = ns('text');
+          label.setAttribute('x', 0);
+          label.setAttribute('y', 0);
+          label.setAttribute('text-anchor', 'middle');
+          label.setAttribute('dominant-baseline', 'middle');
+          label.setAttribute('fill', EDGE_COLOR);
+          label.setAttribute('font-size', Math.round(RX * 0.55) + 'px');
+          label.setAttribute('font-weight', '700');
+          label.setAttribute('font-family', 'sans-serif');
+          label.textContent = '$';
+          labelG.appendChild(label);
+          g.appendChild(labelG);
+        }
+
         svg.appendChild(g);
         groups.push(g);
       }
