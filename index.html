@@ -141,6 +141,18 @@
 
     /* ===== HERO HEADLINE ANIMATION ===== */
     .w { display: inline-block; }
+    .trusted-wrap { position: relative; }
+    .trusted-underline {
+      position: absolute;
+      left: -3%;
+      top: 100%;
+      width: 106%;
+      height: auto;
+      margin-top: 2px;
+      display: block;
+      pointer-events: none;
+      overflow: visible;
+    }
     .trusted {
       font-style: italic;
       font-size: calc(1em + 2px);
@@ -257,6 +269,7 @@
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      border: 1px solid rgba(156,212,182,0.35);
     }
     /* Mobile: nav hidden, items stacked as accordion */
     .svc-nav { display: none; }
@@ -309,18 +322,16 @@
     }
     .svc-item.is-open .svc-acc-chevron { transform: rotate(180deg); color: rgba(255,255,255,0.55); }
     .svc-body {
-      max-height: 0;
+      height: 0;
       overflow: hidden;
-      transition: max-height 0.32s ease;
     }
-    .svc-item.is-open .svc-body { max-height: 700px; }
     .svc-body-inner { padding: 16px 20px 20px 20px; border-top: 1px solid #e2e6ea; }
     .svc-panel-title { display: none; }
     .svc-body-inner p { font-size: 15px; color: #00393A; line-height: 1.7; margin: 0; }
     .svc-body-inner p + p { margin-top: 12px; }
     /* Desktop: tab panel */
     @media (min-width: 768px) {
-      .svc-widget { display: flex; min-height: 360px; }
+      .svc-widget { display: flex; min-height: 440px; border: 1px solid rgba(156,212,182,0.35); }
       .svc-nav {
         display: flex;
         flex-direction: column;
@@ -368,7 +379,7 @@
       .svc-nav-label {
         font-size: 13px;
         font-weight: 500;
-        color: rgba(255,255,255,0.6);
+        color: rgba(255,255,255,0.8);
         line-height: 1.3;
         transition: color 0.15s;
       }
@@ -377,7 +388,7 @@
       .svc-item { display: none; background: #E7EBEE; border: none; }
       .svc-item.is-active { display: block; }
       .svc-acc-btn { display: none; }
-      .svc-body { max-height: none; overflow: visible; }
+      .svc-body { height: auto; overflow: visible; }
       .svc-body-inner { padding: 32px 36px; border-top: none; }
       .svc-panel-title {
         display: block;
@@ -415,6 +426,7 @@
       <div class="nav-links-wrap ml-auto">
         <ul role="list" class="flex items-center gap-2 list-none m-0 p-0">
           <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="/" class="nav-link">About</a></li>
           <li><a href="/" class="nav-link">Charity</a></li>
           <li><a href="#contact-form-section" class="nav-link">Contact</a></li>
         </ul>
@@ -429,6 +441,7 @@
     <div id="mobile-menu" aria-hidden="true">
       <div id="mobile-menu-inner">
         <a href="#services" class="mob-link">Services</a>
+        <a href="/" class="mob-link">About</a>
         <a href="/" class="mob-link">Charity</a>
         <a href="#contact-form-section" class="mob-link">Contact</a>
       </div>
@@ -451,15 +464,20 @@
 
         <!-- Left column -->
         <div class="flex-1 w-full max-w-[520px] flex flex-col">
-                  <p class="hero-animate font-base text-[11px] font-medium tracking-[0.12em] uppercase order-[-1] mb-3 text-[#fafafa]/60">Penni • Payroll services
+                  <p class="hero-animate font-base text-[11px] font-medium tracking-[0.12em] uppercase order-[-1] mb-3 text-[#fafafa]/60">Payroll services
 </p>
           <!-- Headline -->
-          <h1 id="hero-heading" class="text-[#fafafa] mb-4 order-1 text-[clamp(48px,14vw,64px)] md:text-[70px] lg:text-[70px] leading-[1.0] font-black tracking-[-0.04em] md:whitespace-nowrap font-['Playfair_Display']">
+          <h1 id="hero-heading" class="text-[#fafafa] mb-8 order-1 text-[clamp(48px,14vw,64px)] md:text-[70px] lg:text-[70px] leading-[1.0] font-black tracking-[-0.04em] md:whitespace-nowrap font-['Playfair_Display']">
             <span class="w">Payroll</span>
             <span class="w">should</span>
             <span class="w">be</span>
             <br/>
-            <span class="w trusted">trusted.</span>
+            <span class="w trusted-wrap">
+              <span class="trusted">trusted.</span>
+              <svg class="trusted-underline" viewBox="0 0 500 45" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                <path fill="#9CD4B6" d="M 5,22 C 20,14 30,18 44,24 C 100,22 200,14 320,10 C 410,7 462,8.5 494,10 L 494,13 C 462,12 410,10 320,14 C 200,18 100,28 44,36 C 24,40 8,32 5,22 Z"/>
+              </svg>
+            </span>
           </h1>
 
           <!-- Subline -->
@@ -469,7 +487,7 @@
 
           <!-- CTA button -->
           <div class="hero-animate order-3 self-start mb-8 md:mb-0">
-            <a href="#contact-form-section" class="btn-pill">Our Services</a>
+            <a href="#services" class="btn-pill">Our Services</a>
           </div>
 
         </div>
@@ -500,7 +518,7 @@
     var EDGE_COLOR   = '#5fae97';
     var BG_COLOR     = '#00393A';
     var DURATION     = 0.58;   /* seconds per coin drop               */
-    var STAGGER_D    = 0.16;   /* seconds between each coin's start   */
+    var STAGGER_D    = 0.18;   /* seconds between each coin's start   */
     var EASE         = 'bounce.out';
     /* ─────────────────────────────────────────────────── */
 
@@ -621,7 +639,7 @@
        * startY is the translateY offset that places the coin's bottom edge
        * just above y=0 (the SVG viewport top).
        */
-      activeTl = gsap.timeline();
+      activeTl = gsap.timeline({ delay: 1 });
       groups.forEach(function (g, i) {
         var startY = -(coinCY(i) + RY + depth + TOP_PAD);
         activeTl.from(g, {
@@ -815,7 +833,8 @@
                   <div class="svc-body-inner">
                     <h3 class="svc-panel-title">Payroll Audit + Remediation + Rectification</h3>
                     <p>Payroll is complex, and when issues arise, the consequences can be significant.</p>
-                    <p>PENNI provides independent payroll audit services, delivering detailed payroll compliance reviews across your systems, processes and controls. We identify underpayments, overpayments and areas of payroll risk, helping you understand exactly where issues may exist. We also support remediation and rectification, including risk quantification, back pay calculations and implementing the right controls to ensure issues are resolved and do not reoccur.</p>
+                    <p>PENNI provides independent payroll audit services, delivering detailed payroll compliance reviews across your systems, processes and controls. We identify underpayments, overpayments and areas of payroll risk, helping you understand exactly where issues may exist. </p>
+                    <p>We also support remediation and rectification, including risk quantification, back pay calculations and implementing the right controls to ensure issues are resolved and do not reoccur.</p>
                     <p>Our focus is to provide clarity, confidence and a clear path forward, so your payroll function is accurate, compliant and built for long-term success.</p>
                   </div>
                 </div>
@@ -920,6 +939,9 @@
             <p class="text-[16px] text-[#fafafa] opacity-80 leading-[1.7] mb-4">We support businesses of all sizes, from local teams to global organisations across FMCG, healthcare, retail, hospitality and logistics.</p>
             <p class="text-[16px] text-[#fafafa] opacity-80 leading-[1.7] mb-4">Our experience covers every stage of payroll delivery, from system implementation and process design to building payroll capability through tailored training, ensuring accuracy and compliance every step of the way.</p>
             <p class="text-[16px] text-[#fafafa] opacity-80 leading-[1.7]">At PENNI, our mission is simple: to help businesses achieve seamless payroll delivery, strong compliance, and sustainable processes. No matter how complex the challenge.</p>
+            <div class="mt-6 self-start">
+              <a href="#contact-form-section" class="btn-pill">Learn more</a>
+            </div>
           </div>
 
           <!-- Right: image -->
@@ -950,13 +972,42 @@
     var accBtns = Array.from(widget.querySelectorAll('.svc-acc-btn'));
 
     function isDesktop() { return window.matchMedia('(min-width: 768px)').matches; }
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     tabs.forEach(function (tab, i) {
       tab.addEventListener('click', function () {
+        var next    = items[i];
+        var current = items.find(function (it) { return it.classList.contains('is-active'); });
+        if (current === next) return;
+
         tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
-        items.forEach(function (it) { it.classList.remove('is-active'); });
         tab.setAttribute('aria-selected', 'true');
-        items[i].classList.add('is-active');
+
+        if (reduced || !isDesktop() || typeof gsap === 'undefined') {
+          items.forEach(function (it) { it.classList.remove('is-active'); });
+          next.classList.add('is-active');
+          return;
+        }
+
+        items.forEach(function (it) { gsap.killTweensOf(it); });
+
+        function showNext() {
+          items.forEach(function (it) { it.classList.remove('is-active'); });
+          next.classList.add('is-active');
+          gsap.fromTo(next, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' });
+        }
+
+        if (current) {
+          gsap.to(current, {
+            opacity: 0, y: -8, duration: 0.18, ease: 'power2.in',
+            onComplete: function () {
+              gsap.set(current, { clearProps: 'opacity,transform' });
+              showNext();
+            }
+          });
+        } else {
+          showNext();
+        }
       });
     });
 
@@ -965,13 +1016,42 @@
         if (isDesktop()) return;
         var item   = btn.closest('.svc-item');
         var isOpen = item.classList.contains('is-open');
+
+        // Close all open items
         items.forEach(function (it) {
+          if (!it.classList.contains('is-open')) return;
+          var body  = it.querySelector('.svc-body');
+          var inner = it.querySelector('.svc-body-inner');
           it.classList.remove('is-open');
           it.querySelector('.svc-acc-btn').setAttribute('aria-expanded', 'false');
+          if (reduced || typeof gsap === 'undefined') {
+            gsap.set(body, { height: 0 });
+          } else {
+            gsap.killTweensOf(body);
+            gsap.killTweensOf(inner);
+            gsap.to(inner, { opacity: 0, y: 4, duration: 0.12, ease: 'power2.in' });
+            gsap.to(body, {
+              height: 0, duration: 0.24, ease: 'power2.inOut', delay: 0.08,
+              onComplete: function () { gsap.set(inner, { clearProps: 'opacity,transform' }); }
+            });
+          }
         });
+
+        // Open clicked item if it was closed
         if (!isOpen) {
+          var body  = item.querySelector('.svc-body');
+          var inner = item.querySelector('.svc-body-inner');
           item.classList.add('is-open');
           btn.setAttribute('aria-expanded', 'true');
+          if (reduced || typeof gsap === 'undefined') {
+            gsap.set(body, { height: 'auto' });
+          } else {
+            gsap.killTweensOf(body);
+            gsap.killTweensOf(inner);
+            gsap.set(inner, { opacity: 0, y: 8 });
+            gsap.fromTo(body, { height: 0 }, { height: 'auto', duration: 0.32, ease: 'power2.out' });
+            gsap.to(inner, { opacity: 1, y: 0, duration: 0.26, ease: 'power2.out', delay: 0.1 });
+          }
         }
       });
     });
@@ -997,7 +1077,7 @@
 
         <!-- Left: Form -->
         <div class="p-8 md:p-12">
-          <h2 class="text-2xl md:text-3xl font-black text-[#00393A] mb-2 leading-tight">Contact <em>Penni</em></h2>
+          <h2 class="text-2xl md:text-3xl font-black text-[#00393A] mb-2 leading-tight">Contact Us</h2>
           <p class="text-sm text-[#00393A]/60 mb-8">Don't be shy! Get in touch and kickstart your payroll change today.</p>
 
           <form id="contact-form" novalidate>
@@ -1046,7 +1126,7 @@
 
             <!-- Submit -->
             <button type="submit"
-              class="w-full bg-[#00393A] text-white font-bold text-xs uppercase tracking-widest py-4 rounded-lg hover:bg-[#002829] active:scale-[0.99] transition-all">
+              class="w-full bg-[#00393A] text-white font-bold text-xs uppercase tracking-widest py-4 rounded-lg hover:bg-[#9CD4B6] hover:text-[#00393A] hover:scale-[1.03] active:scale-[0.99] transition-all">
               Submit
             </button>
 
@@ -1065,6 +1145,10 @@
 
         <!-- Right: Info panel -->
         <div class="bg-[#9CD4B6] p-8 md:p-12 flex flex-col gap-7 justify-center">
+
+          <div class="inline-flex items-center bg-[#00393A] rounded-full px-4 py-3 self-start">
+            <img src="/public/PENNI_TEXT_LOGO_MONEY-Photoroom.svg" alt="Penni" width="890" height="264" class="h-7 w-auto block">
+          </div>
 
           <div>
             <p class="text-sm font-bold uppercase tracking-widest text-[#00393A] mb-3">Location</p>
@@ -1116,31 +1200,33 @@
       <!-- Main row -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-10 pb-12 border-b border-white/10">
 
-        <!-- Left: logo + identity -->
-        <div class="flex items-center gap-4">
+        <!-- Left: logo -->
+        <div>
           <img src="/public/PENNI_TEXT_LOGO_MONEY-Photoroom.svg" alt="Penni" width="890" height="264" loading="lazy" class="h-8 w-auto block">
-          <div class="flex items-center gap-2">
-            <a href="/" aria-label="LinkedIn" class="text-white hover:text-white/50 transition-colors">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        </div>
+
+        <!-- Right: social icons -->
+        <div class="flex items-center gap-4">
+            <a href="/" aria-label="LinkedIn" class="text-white hover:text-white/50 hover:scale-[1.05] transition">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
               </svg>
             </a>
-            <a href="/" aria-label="Instagram" class="text-white hover:text-white/50 transition-colors">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <a href="/" aria-label="Instagram" class="text-white hover:text-white/50 hover:scale-[1.05] transition">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
               </svg>
             </a>
-            <a href="/" aria-label="Facebook" class="text-white hover:text-white/50 transition-colors">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <a href="/" aria-label="Facebook" class="text-white hover:text-white/50 hover:scale-[1.05] transition">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
               </svg>
             </a>
-            <a href="/" aria-label="TikTok" class="text-white hover:text-white/50 transition-colors">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <a href="/" aria-label="TikTok" class="text-white hover:text-white/50 hover:scale-[1.05] transition">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
               </svg>
             </a>
-          </div>
         </div>
 
       </div>
@@ -1248,12 +1334,15 @@
     if (reduce) {
       gsap.set('.w', { opacity: 1, y: 0 });
       gsap.set('.trusted', { backgroundPosition: '0% 0' });
+      gsap.set('.trusted-underline', { scaleX: 1, transformOrigin: 'left center' });
     } else {
       var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
       tl.set('.w', { opacity: 0, y: 28 })
         .set('.trusted', { backgroundPosition: '100% 0' })
+        .set('.trusted-underline', { scaleX: 0, transformOrigin: 'left center' })
         .to('.w', { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 })                                   // words fade up, staggered
-        .to('.trusted', { backgroundPosition: '0% 0', duration: 1.0, ease: 'power2.inOut' }, '-=0.55'); // shimmer sweep
+        .to('.trusted', { backgroundPosition: '0% 0', duration: 1.0, ease: 'power2.inOut' }, '-=0.55') // shimmer sweep
+        .to('.trusted-underline', { scaleX: 1, duration: 0.7, ease: 'power2.out' }, '-=0.15');         // underline draws in
     }
   })();
   </script>
