@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400&display=swap">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400&display=swap"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap"></noscript>
   <link rel="icon" type="image/svg+xml" href="/public/placeholder-favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Website Template">
@@ -70,10 +70,10 @@
       width: 3px;
       height: 50%;
       border-radius: 0 3px 3px 0;
-      background: #334155;
+      background: #00393A;
       transition: transform 0.2s ease;
     }
-    .nav-link:hover { color: #334155; }
+    .nav-link:hover { color: #00393A; }
     .nav-link:hover::before { transform: translateY(-50%) scaleY(1); }
     @media (max-width: 767px) {
       .nav-links-wrap { display: none; }
@@ -100,7 +100,7 @@
       display: block;
       width: 22px;
       height: 2px;
-      background: #334155;
+      background: #00393A;
       border-radius: 2px;
       transform-origin: center;
       transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -136,7 +136,7 @@
       transition: color 150ms ease;
     }
     #mobile-menu .mob-link:last-child { border-bottom: none; padding-bottom: 20px; }
-    #mobile-menu .mob-link:hover { color: #334155; }
+    #mobile-menu .mob-link:hover { color: #00393A; }
 
     /* gg-mail CSS icon */
     .gg-mail,
@@ -208,7 +208,7 @@
       .email-pill-back { position: relative; transform: none; left: auto; right: auto; transition: none; }
       .email-pill-wrap:hover { background: #d4d4d4; }
     }
-    .email-pill-wrap:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    .email-pill-wrap:focus-visible { outline: 2px solid #9CD4B6; outline-offset: 2px; }
 
     
 
@@ -248,7 +248,7 @@
 
     footer {
       border-top: 1px solid transparent;
-      border-image: linear-gradient(135deg, #60a5fa 0%, #2563eb 45%, #1e40af 100%) 1;
+      border-image: linear-gradient(135deg, #c5e8d5 0%, #9CD4B6 45%, #6db897 100%) 1;
     }
 
     /* ===== DEPTH A: GRAIN + RADIAL GLOW (light sections) ===== */
@@ -283,8 +283,8 @@
       display: flex;
       flex-direction: column;
       padding: 16px 18px 18px 20px;
-      border: 2px solid #0f172a;
-      box-shadow: 4px 4px 0 #0f172a;
+      border: 2px solid #001a1b;
+      box-shadow: 4px 4px 0 #001a1b;
       border-radius: 0;
       cursor: default;
       transition: box-shadow 0.15s ease, transform 0.15s ease;
@@ -292,7 +292,7 @@
     @media (hover: hover) {
       .brut-card:hover {
         transform: translate(2px, 2px);
-        box-shadow: 2px 2px 0 #0f172a;
+        box-shadow: 2px 2px 0 #001a1b;
       }
     }
     .brut-card--service { background: #e9edf0; }
@@ -304,12 +304,12 @@
       width: 22px;
       height: 22px;
       flex-shrink: 0;
-      border: 2px solid #0f172a;
+      border: 2px solid #001a1b;
       border-radius: 0;
     }
-    .brut-chip--service { background: #334155; border: none; border-radius: 50%; width: 10px; height: 10px; }
-    .brut-chip--why     { background: #2563eb; color: #fff; border-radius: 50%; }
-    .brut-card:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+    .brut-chip--service { background: #00393A; border: none; border-radius: 50%; width: 10px; height: 10px; }
+    .brut-chip--why     { background: #9CD4B6; color: #fff; border-radius: 50%; }
+    .brut-card:focus-visible { outline: 2px solid #9CD4B6; outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) {
       .brut-card { transition: none; }
     }
@@ -322,7 +322,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #334155;
+      background: #00393A;
       color: #f5f5f4;
       font-size: 1.4rem;
       font-weight: 600;
@@ -330,23 +330,23 @@
       line-height: 1.04545;
       padding: 12px 22px;
       border-radius: 0;
-      border: 2px solid #0f172a;
-      box-shadow: 4px 4px 0 #0f172a;
+      border: 2px solid #001a1b;
+      box-shadow: 4px 4px 0 #001a1b;
       text-decoration: none;
       cursor: pointer;
       transition: box-shadow 0.15s ease, transform 0.15s ease, background 0.15s ease;
     }
     .btn-brutalist:hover {
-      background: #1e293b;
+      background: #002829;
       transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 #0f172a;
+      box-shadow: 2px 2px 0 #001a1b;
     }
     .btn-brutalist:active {
       transform: translate(4px, 4px);
-      box-shadow: 0 0 0 #0f172a;
+      box-shadow: 0 0 0 #001a1b;
     }
     .btn-brutalist:focus-visible {
-      outline: 2px solid #0f172a;
+      outline: 2px solid #001a1b;
       outline-offset: 3px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -361,7 +361,7 @@
       font-weight: 700;
       line-height: 1;
       letter-spacing: -0.04em;
-      color: #334155;
+      color: #00393A;
       margin: 0 0 24px;
     }
     @media (min-width: 768px) { .col-heading { font-size: 44px; } }
@@ -391,9 +391,9 @@
       text-align: left;
       transition: background 0.18s ease;
     }
-    .svc-acc-btn:hover { background: rgba(45,62,80,0.06); }
-    .svc-item.is-open .svc-acc-btn { background: #2D3E50; }
-    .svc-acc-btn:focus-visible { outline: 2px solid #FF9F1C; outline-offset: -2px; }
+    .svc-acc-btn:hover { background: rgba(0,57,58,0.06); }
+    .svc-item.is-open .svc-acc-btn { background: #00393A; }
+    .svc-acc-btn:focus-visible { outline: 2px solid #9CD4B6; outline-offset: -2px; }
     .svc-acc-icon {
       display: inline-flex;
       align-items: center;
@@ -403,7 +403,7 @@
       width: 28px;
       height: 28px;
       flex-shrink: 0;
-      color: #2D3E50;
+      color: #00393A;
       transition: background 0.18s, color 0.18s;
     }
     .svc-item.is-open .svc-acc-icon { background: rgba(255,255,255,0.15); color: #fff; }
@@ -411,7 +411,7 @@
       flex: 1;
       font-size: 14.5px;
       font-weight: 600;
-      color: #1a2533;
+      color: #002829;
       line-height: 1.3;
       transition: color 0.18s;
     }
@@ -430,7 +430,7 @@
     .svc-item.is-open .svc-body { max-height: 700px; }
     .svc-body-inner { padding: 16px 20px 20px 20px; border-top: 1px solid #e2e6ea; }
     .svc-panel-title { display: none; }
-    .svc-body-inner p { font-size: 15px; color: #334155; line-height: 1.7; margin: 0; }
+    .svc-body-inner p { font-size: 15px; color: #00393A; line-height: 1.7; margin: 0; }
     .svc-body-inner p + p { margin-top: 12px; }
     /* Desktop: tab panel */
     @media (min-width: 768px) {
@@ -440,7 +440,7 @@
         flex-direction: column;
         width: 230px;
         flex-shrink: 0;
-        background: #2D3E50;
+        background: #00393A;
         padding: 8px 0;
       }
       .svc-nav-tab {
@@ -462,10 +462,10 @@
         position: absolute;
         left: 0; top: 6px; bottom: 6px;
         width: 3px;
-        background: #FF9F1C;
+        background: #9CD4B6;
         border-radius: 0 2px 2px 0;
       }
-      .svc-nav-tab:focus-visible { outline: 2px solid #FF9F1C; outline-offset: -2px; }
+      .svc-nav-tab:focus-visible { outline: 2px solid #9CD4B6; outline-offset: -2px; }
       .svc-nav-icon {
         display: inline-flex;
         align-items: center;
@@ -478,7 +478,7 @@
         color: rgba(255,255,255,0.55);
         transition: background 0.15s, color 0.15s;
       }
-      .svc-nav-tab[aria-selected="true"] .svc-nav-icon { background: rgba(255,159,28,0.2); color: #FF9F1C; }
+      .svc-nav-tab[aria-selected="true"] .svc-nav-icon { background: rgba(156,212,182,0.2); color: #9CD4B6; }
       .svc-nav-label {
         font-size: 13px;
         font-weight: 500;
@@ -497,7 +497,7 @@
         display: block;
         font-size: 19px;
         font-weight: 700;
-        color: #1a2533;
+        color: #002829;
         margin: 0 0 16px 0;
         line-height: 1.3;
       }
@@ -506,7 +506,7 @@
     /* ===== WORK DRAG RAIL ===== */
     .rail { position: relative; }
     .rail:focus-visible {
-      outline: 2px solid #2563eb;
+      outline: 2px solid #9CD4B6;
       outline-offset: 6px;
       border-radius: 18px;
     }
@@ -528,9 +528,9 @@
       display: flex;
       flex-direction: column;
       background: #ffffff;
-      border: 2px solid #0f172a;
+      border: 2px solid #001a1b;
       border-radius: 0;
-      box-shadow: 4px 4px 0 #0f172a;
+      box-shadow: 4px 4px 0 #001a1b;
       overflow: hidden;
       color: inherit;
       text-decoration: none;
@@ -541,18 +541,18 @@
     @media (hover: hover) {
       .rail-card:hover {
         transform: translate(2px, 2px);
-        box-shadow: 2px 2px 0 #0f172a;
+        box-shadow: 2px 2px 0 #001a1b;
       }
     }
     .rail-card:focus-visible {
-      outline: 2px solid #2563eb;
+      outline: 2px solid #9CD4B6;
       outline-offset: 3px;
     }
     .rail-card-thumb {
       position: relative;
       aspect-ratio: 16 / 10;
-      background: var(--thumb, #334155);
-      border-bottom: 2px solid #0f172a;
+      background: var(--thumb, #00393A);
+      border-bottom: 2px solid #001a1b;
       filter: brightness(0.85);
     }
     .rail-card-body {
@@ -567,7 +567,7 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.15;
-      color: #0f172a;
+      color: #001a1b;
       margin: 0 0 8px;
     }
     .rail-card-blurb {
@@ -603,9 +603,9 @@
       font-weight: 700;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: #0f172a;
+      color: #001a1b;
       background: #f5f5f4;
-      border: 1.5px solid #0f172a;
+      border: 1.5px solid #001a1b;
       padding: 2px 6px;
       border-radius: 0;
       line-height: 1.5;
@@ -621,12 +621,12 @@
       font-weight: 700;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: #334155;
+      color: #00393A;
       transition: color 0.15s ease;
     }
     .rail-card-cta svg { transition: transform 0.2s ease; }
     @media (hover: hover) {
-      .rail-card:hover .rail-card-cta { color: #2563eb; }
+      .rail-card:hover .rail-card-cta { color: #9CD4B6; }
       .rail-card:hover .rail-card-cta svg { transform: translateX(4px); }
     }
 
@@ -648,7 +648,7 @@
       position: absolute;
       left: 0; top: 0; bottom: 0;
       width: 0%;
-      background: #0f172a;
+      background: #001a1b;
     }
     .rail-scrub-knob {
       position: absolute;
@@ -657,8 +657,8 @@
       width: 10px;
       height: 10px;
       border-radius: 0;
-      background: #2563eb;
-      border: 2px solid #0f172a;
+      background: #9CD4B6;
+      border: 2px solid #001a1b;
       transform: translate(-50%, -50%);
     }
     .rail-controls-right {
@@ -681,10 +681,10 @@
       width: 40px;
       height: 40px;
       border-radius: 0;
-      border: 2px solid #0f172a;
+      border: 2px solid #001a1b;
       background: transparent;
-      color: #0f172a;
-      box-shadow: 3px 3px 0 #0f172a;
+      color: #001a1b;
+      box-shadow: 3px 3px 0 #001a1b;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -693,12 +693,12 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, color 0.12s ease;
     }
     .rail-arrow:hover:not(:disabled) {
-      background: #0f172a;
+      background: #001a1b;
       color: #f5f5f4;
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 #0f172a;
+      box-shadow: 1px 1px 0 #001a1b;
     }
-    .rail-arrow:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    .rail-arrow:focus-visible { outline: 2px solid #9CD4B6; outline-offset: 2px; }
     .rail-arrow:disabled { opacity: 0.28; cursor: not-allowed; box-shadow: none; }
     @media (max-width: 640px) {
       .rail-card { flex-basis: 78vw; width: 78vw; }
@@ -721,7 +721,7 @@
 <body>
 
   <!-- Skip to main content (C7) -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#334155] focus:text-white focus:rounded-lg focus:text-[14px] focus:font-medium">Skip to content</a>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#00393A] focus:text-white focus:rounded-lg focus:text-[14px] focus:font-medium">Skip to content</a>
 
   <!-- ===== NAV ===== -->
   <nav id="main-nav" aria-label="Main navigation" class="sticky top-0 z-50 bg-[#f5f5f4]">
@@ -773,7 +773,7 @@
                   <p class="hero-animate font-base text-[11px] font-medium tracking-[0.12em] uppercase order-[-1] mb-3 text-[#a8a7a5]">Penni • Payroll services
 </p>
           <!-- Headline -->
-          <h1 id="hero-heading" class="text-[#334155] mb-4 order-1 text-[clamp(48px,14vw,64px)] md:text-[70px] lg:text-[70px] leading-[0.99] font-black tracking-[-0.05em] whitespace-nowrap">
+          <h1 id="hero-heading" class="text-[#00393A] mb-4 order-1 text-[clamp(48px,14vw,64px)] md:text-[70px] lg:text-[70px] leading-[1.0] font-black tracking-[-0.03em] whitespace-nowrap font-['Playfair_Display']">
             <span class="w">Payroll</span>
             <span class="w">should</span>
             <span class="w">be</span><br>
@@ -781,7 +781,7 @@
           </h1>
 
           <!-- Subline -->
-          <p class="hero-animate font-normal text-[18px] text-[#334155] opacity-75 mb-6 max-w-[480px] order-2 leading-[1.6] tracking-[-0.01em]">
+          <p class="hero-animate font-normal text-[18px] text-[#00393A] opacity-75 mb-6 max-w-[480px] order-2 leading-[1.6] tracking-[-0.01em]">
          PENNI helps businesses strengthen every part of their payroll function, from strategy and advisory through to governance, compliance, risk, legislation, operating models, processes, systems, and team capability. PENNI exists to give businesses confidence that their people are paid correctly, right down to the last PENNI
           </p>
 
@@ -943,7 +943,7 @@
   </script>
 
   <!-- ===== TRUST STATS ===== -->
-  <section id="trust-stats" class="relative bg-[#1e293b] py-16 md:py-20">
+  <section id="trust-stats" class="relative bg-[#002829] py-16 md:py-20">
     <div aria-hidden="true" class="absolute top-0 left-0 w-full overflow-hidden leading-[0]">
       <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-[calc(150%_+_1.3px)] h-[73px]">
         <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#f5f5f4"/>
@@ -1214,10 +1214,10 @@
           <!-- Left: text -->
           <div class="flex-1">
             <h2 class="col-heading">Why choose PENNI?</h2>
-            <p class="text-[16px] text-[#334155] opacity-80 leading-[1.7] mb-4">PENNI knows the framework for building trusted payroll. With over 25 years of combined experience, we've built large-scale payroll teams, delivered over $15 million in compliance remediation programs, and implemented enterprise systems including UKG, Workday, and Chris21.</p>
-            <p class="text-[16px] text-[#334155] opacity-80 leading-[1.7] mb-4">We support businesses of all sizes, from local teams to global organisations across FMCG, healthcare, retail, hospitality and logistics.</p>
-            <p class="text-[16px] text-[#334155] opacity-80 leading-[1.7] mb-4">Our experience covers every stage of payroll delivery, from system implementation and process design to building payroll capability through tailored training, ensuring accuracy and compliance every step of the way.</p>
-            <p class="text-[16px] text-[#334155] opacity-80 leading-[1.7]">At PENNI, our mission is simple: to help businesses achieve seamless payroll delivery, strong compliance, and sustainable processes. No matter how complex the challenge.</p>
+            <p class="text-[16px] text-[#00393A] opacity-80 leading-[1.7] mb-4">PENNI knows the framework for building trusted payroll. With over 25 years of combined experience, we've built large-scale payroll teams, delivered over $15 million in compliance remediation programs, and implemented enterprise systems including UKG, Workday, and Chris21.</p>
+            <p class="text-[16px] text-[#00393A] opacity-80 leading-[1.7] mb-4">We support businesses of all sizes, from local teams to global organisations across FMCG, healthcare, retail, hospitality and logistics.</p>
+            <p class="text-[16px] text-[#00393A] opacity-80 leading-[1.7] mb-4">Our experience covers every stage of payroll delivery, from system implementation and process design to building payroll capability through tailored training, ensuring accuracy and compliance every step of the way.</p>
+            <p class="text-[16px] text-[#00393A] opacity-80 leading-[1.7]">At PENNI, our mission is simple: to help businesses achieve seamless payroll delivery, strong compliance, and sustainable processes. No matter how complex the challenge.</p>
           </div>
 
           <!-- Right: image -->
@@ -1330,7 +1330,7 @@
 
         <!-- Square photo with green offset block -->
         <div class="relative pb-[10px] pr-[10px] flex-shrink-0">
-          <div class="absolute bottom-0 right-0 w-[140px] h-[140px] bg-[#2563eb]"></div>
+          <div class="absolute bottom-0 right-0 w-[140px] h-[140px] bg-[#9CD4B6]"></div>
           <img
             src="/public/placeholder-avatar.svg"
             alt="Profile photo placeholder"
@@ -1343,7 +1343,7 @@
 
         <!-- Text -->
         <div class="flex flex-col justify-center items-center sm:items-start pt-1">
-          <p class="font-playfair font-medium text-[12px] tracking-[0.12em] uppercase text-[#2563eb] mb-3 text-center sm:text-left">About Me</p>
+          <p class="font-playfair font-medium text-[12px] tracking-[0.12em] uppercase text-[#9CD4B6] mb-3 text-center sm:text-left">About Me</p>
           <p class="font-normal text-[17px] text-[#000000] leading-[1.75] max-w-full sm:max-w-[300px] text-center sm:text-left">A short bio goes here. Use two or three sentences to introduce yourself or your team, what you focus on, and the value you bring. Replace this placeholder with your own words.</p>
         </div>
 
@@ -1352,7 +1352,7 @@
       <!-- Right: Contact -->
       <div id="contact" class="flex-1">
         <h2 class="col-heading">Contact</h2>
-        <p class="font-medium text-[17px] text-[#334155] opacity-60 leading-[1.7] mb-10">A short contact prompt goes here. Invite visitors to get in touch and tell them what to expect when they do.
+        <p class="font-medium text-[17px] text-[#00393A] opacity-60 leading-[1.7] mb-10">A short contact prompt goes here. Invite visitors to get in touch and tell them what to expect when they do.
         <br/>My email is <strong>you@example.com</strong>
         </p>
         <button class="btn-brutalist w-full" id="emailPill" type="button" aria-label="Copy email address">
@@ -1363,10 +1363,127 @@
     </div>
   </section>
 
+  <!-- ===== CONTACT FORM ===== -->
+  <section id="contact-form-section" class="bg-[#f3f3f3] py-16 md:py-24 px-5">
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-[1fr_360px]">
+
+        <!-- Left: Form -->
+        <div class="p-8 md:p-12">
+          <h2 class="text-2xl md:text-3xl font-black text-[#00393A] mb-2 leading-tight">Contact <em>Penni</em></h2>
+          <p class="text-sm text-[#00393A]/60 mb-8">Don't be shy! Get in touch and kickstart your payroll change today.</p>
+
+          <form id="contact-form" novalidate>
+
+            <!-- Row 1: First Name + Last Name -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+              <div>
+                <label for="c-first-name" class="block text-xs font-semibold uppercase tracking-widest text-[#00393A]/50 mb-2">First Name</label>
+                <input type="text" id="c-first-name" name="first_name" placeholder="Jane" autocomplete="given-name" required
+                  class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00393A]/20 focus:border-[#00393A]/30 transition" />
+              </div>
+              <div>
+                <label for="c-last-name" class="block text-xs font-semibold uppercase tracking-widest text-[#00393A]/50 mb-2">Last Name</label>
+                <input type="text" id="c-last-name" name="last_name" placeholder="Smith" autocomplete="family-name" required
+                  class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00393A]/20 focus:border-[#00393A]/30 transition" />
+              </div>
+            </div>
+
+            <!-- Row 2: Company -->
+            <div class="mb-5">
+              <label for="c-company" class="block text-xs font-semibold uppercase tracking-widest text-[#00393A]/50 mb-2">Company</label>
+              <input type="text" id="c-company" name="company" placeholder="Acme Pty Ltd" autocomplete="organization" required
+                class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00393A]/20 focus:border-[#00393A]/30 transition" />
+            </div>
+
+            <!-- Row 3: Email + Phone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+              <div>
+                <label for="c-email" class="block text-xs font-semibold uppercase tracking-widest text-[#00393A]/50 mb-2">Email</label>
+                <input type="email" id="c-email" name="email" placeholder="jane@example.com" autocomplete="email" required
+                  class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00393A]/20 focus:border-[#00393A]/30 transition" />
+              </div>
+              <div>
+                <label for="c-phone" class="block text-xs font-semibold uppercase tracking-widest text-[#00393A]/50 mb-2">Phone</label>
+                <input type="tel" id="c-phone" name="phone" placeholder="04XX XXX XXX" autocomplete="tel" required
+                  class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00393A]/20 focus:border-[#00393A]/30 transition" />
+              </div>
+            </div>
+
+            <!-- Row 4: Message -->
+            <div class="mb-8">
+              <label for="c-message" class="block text-xs font-semibold uppercase tracking-widest text-[#00393A]/50 mb-2">Message</label>
+              <textarea id="c-message" name="message" rows="4" placeholder="Tell us what you're looking for…" required
+                class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00393A]/20 focus:border-[#00393A]/30 transition resize-none"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit"
+              class="w-full bg-[#00393A] text-white font-bold text-xs uppercase tracking-widest py-4 rounded-lg hover:bg-[#002829] active:scale-[0.99] transition-all">
+              Submit
+            </button>
+
+          </form>
+
+          <!-- Success state (hidden until submit) -->
+          <div id="contact-success" class="hidden flex-col items-center text-center py-12 gap-4">
+            <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+              <circle cx="26" cy="26" r="26" fill="#E7EBEE"/>
+              <path d="M15 26l8 8 14-14" stroke="#00393A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="text-xl font-black text-[#00393A]">Message Sent!</h3>
+            <p class="text-sm text-[#00393A]/60">Thanks — we'll be in touch shortly.</p>
+          </div>
+        </div>
+
+        <!-- Right: Info panel -->
+        <div class="bg-[#E7EBEE] p-8 md:p-12 flex flex-col gap-7 justify-center">
+
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#00393A]/40 mb-3">Location</p>
+            <p class="text-sm font-medium text-[#00393A] leading-relaxed">123 Placeholder Street<br>City STATE 0000</p>
+          </div>
+
+          <div class="w-8 h-px bg-[#00393A]/10"></div>
+
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#00393A]/40 mb-3">Call / Text</p>
+            <div class="flex flex-col gap-1.5">
+              <a href="tel:0000000000" class="text-sm font-medium text-[#00393A] hover:text-[#00393A]/70 transition">0X XXXX XXXX</a>
+              <a href="mailto:hello@example.com" class="text-sm text-[#00393A]/60 hover:text-[#00393A] transition">hello@example.com</a>
+            </div>
+          </div>
+
+          <div class="w-8 h-px bg-[#00393A]/10"></div>
+
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#00393A]/40 mb-3">Hours</p>
+            <div class="flex flex-col gap-1.5 text-sm">
+              <div class="flex justify-between gap-6">
+                <span class="font-medium text-[#00393A]">Mon–Fri</span>
+                <span class="text-[#00393A]/60">9am–5pm</span>
+              </div>
+              <div class="flex justify-between gap-6">
+                <span class="font-medium text-[#00393A]">Sat</span>
+                <span class="text-[#00393A]/60">By appointment</span>
+              </div>
+              <div class="flex justify-between gap-6">
+                <span class="font-medium text-[#00393A]">Sun</span>
+                <span class="text-[#00393A]/60">Closed</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   </main>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="bg-[#1e293b]">
+  <footer class="bg-[#002829]">
     <div class="max-w-[1200px] mx-auto px-6 pt-16 pb-10">
 
       <!-- Main row -->
@@ -1393,6 +1510,20 @@
   </footer>
 
   <script>
+    // Contact form — show success state on submit
+    (function () {
+      var form = document.getElementById('contact-form');
+      var success = document.getElementById('contact-success');
+      if (!form || !success) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+        success.classList.add('flex');
+      });
+    })();
+
     // Email button — copy to clipboard
     (function () {
       var pill = document.getElementById('emailPill');
@@ -1517,7 +1648,7 @@
       { title: 'Project Two',   blurb: 'A short description of this project goes here. One or two sentences is plenty.',  tags: ['Tag', 'Tag', 'Tag'],        url: 'https://example.com/project-2', thumb: "url('/public/project%20images/placeholder-project-2.svg') center/cover no-repeat" },
       { title: 'Project Three', blurb: 'A short description of this project goes here. Mention the role you played.',      tags: ['Tag', 'Tag', 'Tag'],        url: 'https://example.com/project-3', thumb: "url('/public/project%20images/placeholder-project-3.svg') center/cover no-repeat" },
       { title: 'Project Four',  blurb: 'A short description of this project goes here. Keep the tone consistent.',         tags: ['Tag', 'Tag', 'Tag', 'Tag'], url: 'https://example.com/project-4', thumb: "url('/public/project%20images/placeholder-project-4.svg') center/cover no-repeat" },
-      { title: 'Project Five',  blurb: 'A short description of this project goes here.',                                   tags: ['Tag', 'Tag'],               url: 'https://example.com/project-5', thumb: 'linear-gradient(135deg,#475569 0%,#334155 100%)' },
+      { title: 'Project Five',  blurb: 'A short description of this project goes here.',                                   tags: ['Tag', 'Tag'],               url: 'https://example.com/project-5', thumb: 'linear-gradient(135deg,#006669 0%,#00393A 100%)' },
     ];
 
     const total = projects.length;
