@@ -204,39 +204,40 @@
       .brut-card { transition: none; }
     }
     /* ===== CTA BUTTON ===== */
-    .btn-brutalist {
+    .btn-pill {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #00393A;
-      color: #f5f5f4;
-      font-size: 1.4rem;
+      background: #9CD4B6;
+      color: #00393A;
+      font-size: 15px;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.04545;
-      padding: 12px 22px;
-      border-radius: 0;
-      border: 2px solid #001a1b;
-      box-shadow: 4px 4px 0 #001a1b;
+      letter-spacing: 0.01em;
+      padding: 14px 32px;
+      border-radius: 9999px;
+      border: none;
       text-decoration: none;
       cursor: pointer;
-      transition: box-shadow 0.15s ease, transform 0.15s ease, background 0.15s ease;
+      transition: background 0.15s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .btn-brutalist:hover {
-      background: #002829;
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 #001a1b;
+    .btn-pill::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #FF6492;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.2s ease, transform 0.25s ease;
+      pointer-events: none;
     }
-    .btn-brutalist:active {
-      transform: translate(4px, 4px);
-      box-shadow: 0 0 0 #001a1b;
-    }
-    .btn-brutalist:focus-visible {
-      outline: 2px solid #001a1b;
-      outline-offset: 3px;
-    }
+    .btn-pill:hover { transform: scale(1.03); }
+    .btn-pill:hover::before { opacity: 1; transform: scale(1); }
+    .btn-pill:active { opacity: 0.85; }
+    .btn-pill:focus-visible { outline: 2px solid #FF6492; outline-offset: 4px; }
     @media (prefers-reduced-motion: reduce) {
-      .btn-brutalist { transition: none; }
+      .btn-pill::before { transition: none; }
     }
 
     /* ===== SECTION HEADINGS ===== */
@@ -247,7 +248,7 @@
       line-height: 1;
       letter-spacing: -0.04em;
       color: #FAFAFA;
-      margin: 0 0 24px;
+      margin: 0 0 40px;
     }
     @media (min-width: 768px) { .col-heading { font-size: 44px; } }
     /* ── Services widget ── */
@@ -372,8 +373,8 @@
         transition: color 0.15s;
       }
       .svc-nav-tab[aria-selected="true"] .svc-nav-label { color: #fff; font-weight: 600; }
-      .svc-items { flex: 1; background: #fff; }
-      .svc-item { display: none; background: #fff; border: none; }
+      .svc-items { flex: 1; background: #E7EBEE; }
+      .svc-item { display: none; background: #E7EBEE; border: none; }
       .svc-item.is-active { display: block; }
       .svc-acc-btn { display: none; }
       .svc-body { max-height: none; overflow: visible; }
@@ -382,8 +383,10 @@
         display: block;
         font-size: 19px;
         font-weight: 700;
-        color: #002829;
+        color: #00393A;
         margin: 0 0 16px 0;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(0,57,58,0.4);
         line-height: 1.3;
       }
     }
@@ -409,9 +412,10 @@
         <img src="/public/PENNI_TEXT_LOGO_MONEY-Photoroom.svg" alt="Penni" width="890" height="264" class="h-7 w-auto block">
       </a>
       <!-- Nav links (centered, desktop only) -->
-      <div class="nav-links-wrap absolute left-1/2 -translate-x-1/2">
+      <div class="nav-links-wrap ml-auto">
         <ul role="list" class="flex items-center gap-2 list-none m-0 p-0">
           <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="/" class="nav-link">Charity</a></li>
           <li><a href="#contact-form-section" class="nav-link">Contact</a></li>
         </ul>
       </div>
@@ -425,6 +429,7 @@
     <div id="mobile-menu" aria-hidden="true">
       <div id="mobile-menu-inner">
         <a href="#services" class="mob-link">Services</a>
+        <a href="/" class="mob-link">Charity</a>
         <a href="#contact-form-section" class="mob-link">Contact</a>
       </div>
     </div>
@@ -452,18 +457,19 @@
           <h1 id="hero-heading" class="text-[#fafafa] mb-4 order-1 text-[clamp(48px,14vw,64px)] md:text-[70px] lg:text-[70px] leading-[1.0] font-black tracking-[-0.04em] md:whitespace-nowrap font-['Playfair_Display']">
             <span class="w">Payroll</span>
             <span class="w">should</span>
-            <span class="w">be</span><br>
+            <span class="w">be</span>
+            <br/>
             <span class="w trusted">trusted.</span>
           </h1>
 
           <!-- Subline -->
-          <p class="hero-animate font-normal text-[18px] text-[#fafafa] opacity-75 mb-6 max-w-[480px] order-2 leading-[1.6] tracking-[-0.01em]">
+          <p class="hero-animate font-normal text-[18px] text-[#fafafa] opacity-85 mb-6 max-w-[480px] order-2 leading-[1.6] tracking-[-0.01em]">
          PENNI helps businesses strengthen every part of their payroll function, from strategy and advisory through to governance, compliance, risk, legislation, operating models, processes, systems, and team capability. PENNI exists to give businesses confidence that their people are paid correctly, right down to the last PENNI
           </p>
 
           <!-- CTA button -->
           <div class="hero-animate order-3 self-start mb-8 md:mb-0">
-            <a href="#contact-form-section" class="btn-brutalist" style="background:#fafafa;color:#00393A;border-color:#fafafa;box-shadow:4px 4px 0 rgba(0,0,0,0.25);">Our Services</a>
+            <a href="#contact-form-section" class="btn-pill">Our Services</a>
           </div>
 
         </div>
@@ -1093,9 +1099,27 @@
         <!-- Left: logo + identity -->
         <div class="flex items-center gap-4">
           <img src="/public/PENNI_TEXT_LOGO_MONEY-Photoroom.svg" alt="Penni" width="890" height="264" loading="lazy" class="h-8 w-auto block">
-          <div>
-            <p class="font-base font-medium text-[18px] text-white tracking-[-0.02em] leading-none mb-[6px]">Your Name</p>
-            <p class="font-base text-[13px] text-white/40 leading-none">Your Role &nbsp;·&nbsp; Location</p>
+          <div class="flex items-center gap-2">
+            <a href="/" aria-label="LinkedIn" class="text-white hover:text-white/50 transition-colors">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+            <a href="/" aria-label="Instagram" class="text-white hover:text-white/50 transition-colors">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+            </a>
+            <a href="/" aria-label="Facebook" class="text-white hover:text-white/50 transition-colors">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a href="/" aria-label="TikTok" class="text-white hover:text-white/50 transition-colors">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+              </svg>
+            </a>
           </div>
         </div>
 
@@ -1103,8 +1127,7 @@
 
       <!-- Bottom bar -->
       <div class="flex flex-col md:flex-row justify-between items-center gap-2 pt-6">
-        <p class="font-base text-[12px] text-white/25">© Your Name. All rights reserved.</p>
-        <p class="font-base text-[12px] text-white/20">Footer note goes here.</p>
+<p class="font-base text-[12px] text-white/40 leading-relaxed max-w-xl">Penni acknowledges the Traditional Custodians of the land on which we live and work. We pay our respects to Elders past and present.</p>
       </div>
 
     </div>
