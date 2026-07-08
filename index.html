@@ -3,25 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Penni — Payroll Advisory Services</title>
-  <meta name="description" content="Penni provides independent payroll advisory services — audits, remediation, project implementation, operating model design, emergency management, and training.">
-  <meta name="author" content="Penni">
+  <title>Ledgerly — Payroll Advisory Services</title>
+  <meta name="description" content="Ledgerly provides independent payroll advisory services — audits, remediation, project implementation, operating model design, emergency management, and training.">
+  <meta name="author" content="Ledgerly">
   <link rel="stylesheet" href="output.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap"></noscript>
-  <link rel="icon" type="image/svg+xml" href="/public/placeholder-favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/public/icons/ledgerly-icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/public/icons/ledgerly-icon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/public/icons/ledgerly-icon-180.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Penni — Payroll Advisory Services">
+  <meta property="og:title" content="Ledgerly — Payroll Advisory Services">
   <meta property="og:description" content="Independent payroll advisory — audits, remediation, project implementation, operating model design, emergency management, and training.">
-  <meta property="og:url" content="https://penni.com.au/">
-  <meta property="og:image" content="https://penni.com.au/public/PENNI_TEXT_LOGO_MONEY-Photoroom.svg">
+  <meta property="og:url" content="https://ledgerly.com.au/">
+  <meta property="og:image" content="https://ledgerly.com.au/public/icons/ledgerly-navbar-56px-dark-bg.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Penni — Payroll Advisory Services">
+  <meta name="twitter:title" content="Ledgerly — Payroll Advisory Services">
   <meta name="twitter:description" content="Independent payroll advisory — audits, remediation, project implementation, operating model design, emergency management, and training.">
-  <meta name="twitter:image" content="https://penni.com.au/public/PENNI_TEXT_LOGO_MONEY-Photoroom.svg">
+  <meta name="twitter:image" content="https://ledgerly.com.au/public/icons/ledgerly-navbar-56px-dark-bg.png">
   <style>
     @font-face {
       font-family: 'OverusedGrotesk';
@@ -33,7 +35,7 @@
     }
 
     html { -webkit-tap-highlight-color: rgba(0,0,0,0); scroll-behavior: smooth; }
-    #services, #trust-stats { scroll-margin-top: 64px; }
+    #services, #trust-stats, #why-ledgerly { scroll-margin-top: 64px; }
     body {
       font-family: 'OverusedGrotesk', sans-serif;
       background: #f3f3f3;
@@ -55,7 +57,7 @@
     .nav-link {
       position: relative;
       overflow: hidden;
-      font-size: 15px;
+      font-size: 16px;
       color: #FAFAFA;
       padding: 5px 12px;
       border-radius: 5px;
@@ -70,7 +72,7 @@
       width: 3px;
       height: 50%;
       border-radius: 0 3px 3px 0;
-      background: #9CD4B6;
+      background: #C9A24B;
       transition: transform 0.2s ease;
     }
     .nav-link:hover { color: rgba(250,250,250,0.7); }
@@ -115,7 +117,7 @@
       top: 100%;
       left: 0;
       right: 0;
-      background: #00393A;
+      background: #0F1B2D;
       border-bottom: 1px solid rgba(255,255,255,0.12);
       opacity: 0;
       transform: translateY(-6px);
@@ -157,7 +159,7 @@
       font-style: italic;
       font-size: calc(1em + 2px);
       padding-right: 0.12em;
-      background-image: linear-gradient(110deg, #9CD4B6 0%, #9CD4B6 38%, #FBF8F3 50%, #9CD4B6 62%, #9CD4B6 100%);
+      background-image: linear-gradient(110deg, #C9A24B 0%, #C9A24B 38%, #F5F3EE 50%, #C9A24B 62%, #C9A24B 100%);
       background-size: 280% 100%;
       background-position: 100% 0;
       -webkit-background-clip: text;
@@ -175,55 +177,19 @@
     }
     footer {
       border-top: 1px solid transparent;
-      border-image: linear-gradient(135deg, #c5e8d5 0%, #9CD4B6 45%, #6db897 100%) 1;
+      border-image: linear-gradient(135deg, #E9DAB7 0%, #C9A24B 45%, #836931 100%) 1;
     }
 
 
-    /* ===== BRUTALIST CARDS ===== */
-    .brut-card {
-      flex: 1 1 260px;
-      display: flex;
-      flex-direction: column;
-      padding: 16px 18px 18px 20px;
-      border: 2px solid #001a1b;
-      box-shadow: 4px 4px 0 #001a1b;
-      border-radius: 0;
-      cursor: default;
-      transition: box-shadow 0.15s ease, transform 0.15s ease;
-    }
-    @media (hover: hover) {
-      .brut-card:hover {
-        transform: translate(2px, 2px);
-        box-shadow: 2px 2px 0 #001a1b;
-      }
-    }
-    .brut-card--service { background: #e9edf0; }
-    .brut-card--why     { background: #eef2ff; }
-    .brut-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      border: 2px solid #001a1b;
-      border-radius: 0;
-    }
-    .brut-chip--service { background: #00393A; border: none; border-radius: 50%; width: 10px; height: 10px; }
-    .brut-chip--why     { background: #9CD4B6; color: #fff; border-radius: 50%; }
-    .brut-card:focus-visible { outline: 2px solid #9CD4B6; outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) {
-      .brut-card { transition: none; }
-    }
     /* ===== CTA BUTTON ===== */
     .btn-pill {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #9CD4B6;
-      color: #00393A;
-      font-size: 15px;
+      background: #C9A24B;
+      color: #0F1B2D;
+      font-size: 16px;
       font-weight: 600;
       letter-spacing: 0.01em;
       padding: 14px 32px;
@@ -231,23 +197,24 @@
       border: none;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 12px rgba(201,162,75,0.28);
+      transition: background 0.15s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
     }
     .btn-pill::before {
       content: '';
       position: absolute;
       inset: -4px;
       border-radius: 9999px;
-      border: 2px solid #FF6492;
+      border: 2px solid #C9A24B;
       opacity: 0;
       transform: scale(0.92);
       transition: opacity 0.2s ease, transform 0.25s ease;
       pointer-events: none;
     }
-    .btn-pill:hover { transform: scale(1.03); }
+    .btn-pill:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 20px rgba(201,162,75,0.4); }
     .btn-pill:hover::before { opacity: 1; transform: scale(1); }
     .btn-pill:active { opacity: 0.85; }
-    .btn-pill:focus-visible { outline: 2px solid #FF6492; outline-offset: 4px; }
+    .btn-pill:focus-visible { outline: 2px solid #C9A24B; outline-offset: 4px; }
     @media (prefers-reduced-motion: reduce) {
       .btn-pill::before { transition: none; }
     }
@@ -269,7 +236,7 @@
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 2px 16px rgba(0,0,0,0.07);
-      border: 1px solid rgba(156,212,182,0.35);
+      border: 1px solid rgba(201,162,75,0.35);
     }
     /* Mobile: nav hidden, items stacked as accordion */
     .svc-nav { display: none; }
@@ -290,9 +257,9 @@
       text-align: left;
       transition: background 0.18s ease;
     }
-    .svc-acc-btn:hover { background: rgba(0,57,58,0.06); }
-    .svc-item.is-open .svc-acc-btn { background: #00393A; }
-    .svc-acc-btn:focus-visible { outline: 2px solid #9CD4B6; outline-offset: -2px; }
+    .svc-acc-btn:hover { background: rgba(15,27,45,0.06); }
+    .svc-item.is-open .svc-acc-btn { background: #0F1B2D; }
+    .svc-acc-btn:focus-visible { outline: 2px solid #C9A24B; outline-offset: -2px; }
     .svc-acc-icon {
       display: inline-flex;
       align-items: center;
@@ -302,7 +269,7 @@
       width: 28px;
       height: 28px;
       flex-shrink: 0;
-      color: #00393A;
+      color: #0F1B2D;
       transition: background 0.18s, color 0.18s;
     }
     .svc-item.is-open .svc-acc-icon { background: rgba(255,255,255,0.15); color: #fff; }
@@ -310,7 +277,7 @@
       flex: 1;
       font-size: 16px;
       font-weight: 600;
-      color: #002829;
+      color: #0F1B2D;
       line-height: 1.3;
       transition: color 0.18s;
     }
@@ -327,17 +294,17 @@
     }
     .svc-body-inner { padding: 16px 20px 20px 20px; border-top: 1px solid #e2e6ea; }
     .svc-panel-title { display: none; }
-    .svc-body-inner p { font-size: 15px; color: #00393A; line-height: 1.7; margin: 0; }
+    .svc-body-inner p { font-size: 15px; color: #0F1B2D; line-height: 1.7; margin: 0; }
     .svc-body-inner p + p { margin-top: 12px; }
     /* Desktop: tab panel */
     @media (min-width: 768px) {
-      .svc-widget { display: flex; min-height: 445px; border: 1px solid rgba(156,212,182,0.35); }
+      .svc-widget { display: flex; min-height: 445px; border: 1px solid rgba(201,162,75,0.35); }
       .svc-nav {
         display: flex;
         flex-direction: column;
         width: 230px;
         flex-shrink: 0;
-        background: #00393A;
+        background: #0F1B2D;
         padding: 8px 0;
       }
       .svc-nav-tab {
@@ -353,16 +320,19 @@
         transition: background 0.15s;
       }
       .svc-nav-tab:hover { background: rgba(255,255,255,0.07); }
-      .svc-nav-tab[aria-selected="true"] { background: rgba(255,255,255,0.12); }
+      .svc-nav-tab[aria-selected="true"] {
+        background: linear-gradient(90deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 100%);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 2px 0 10px rgba(0,0,0,0.2);
+      }
       .svc-nav-tab[aria-selected="true"]::before {
         content: '';
         position: absolute;
         left: 0; top: 6px; bottom: 6px;
         width: 3px;
-        background: #9CD4B6;
+        background: #C9A24B;
         border-radius: 0 2px 2px 0;
       }
-      .svc-nav-tab:focus-visible { outline: 2px solid #9CD4B6; outline-offset: -2px; }
+      .svc-nav-tab:focus-visible { outline: 2px solid #C9A24B; outline-offset: -2px; }
       .svc-nav-icon {
         display: inline-flex;
         align-items: center;
@@ -375,7 +345,7 @@
         color: rgba(255,255,255,0.55);
         transition: background 0.15s, color 0.15s;
       }
-      .svc-nav-tab[aria-selected="true"] .svc-nav-icon { background: rgba(156,212,182,0.2); color: #9CD4B6; }
+      .svc-nav-tab[aria-selected="true"] .svc-nav-icon { background: rgba(201,162,75,0.2); color: #C9A24B; }
       .svc-nav-label {
         font-size: 13px;
         font-weight: 500;
@@ -394,10 +364,10 @@
         display: block;
         font-size: 21px;
         font-weight: 700;
-        color: #00393A;
+        color: #0F1B2D;
         margin: 0 0 16px 0;
         padding-bottom: 16px;
-        border-bottom: 1px solid rgba(0,57,58,0.4);
+        border-bottom: 1px solid rgba(15,27,45,0.4);
         line-height: 1.3;
       }
     }
@@ -413,21 +383,20 @@
 <body>
 
   <!-- Skip to main content (C7) -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#00393A] focus:text-white focus:rounded-lg focus:text-[14px] focus:font-medium">Skip to content</a>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#0F1B2D] focus:text-white focus:rounded-lg focus:text-[14px] focus:font-medium">Skip to content</a>
 
   <!-- ===== NAV ===== -->
-  <nav id="main-nav" aria-label="Main navigation" class="sticky top-0 z-50 bg-[#00393A]">
+  <nav id="main-nav" aria-label="Main navigation" class="sticky top-0 z-50 bg-[#0F1B2D]">
     <div class="max-w-[1200px] mx-auto px-6 h-14 flex items-center relative">
       <!-- Logo -->
       <a href="#" aria-label="Brand — back to top" class="flex items-center">
-        <img src="/public/PENNI_TEXT_LOGO_MONEY-Photoroom.svg" alt="Penni" width="890" height="264" class="h-7 w-auto block">
+        <img src="/public/icons/ledgerly-navbar-56px-dark-bg.png" alt="Ledgerly" width="747" height="192" class="h-7 w-auto block">
       </a>
       <!-- Nav links (right-aligned, desktop only) -->
       <div class="nav-links-wrap ml-auto">
         <ul role="list" class="flex items-center gap-2 list-none m-0 p-0">
           <li><a href="#services" class="nav-link">Services</a></li>
-          <li><a href="/" class="nav-link">About</a></li>
-          <li><a href="/" class="nav-link">Charity</a></li>
+          <li><a href="#why-ledgerly" class="nav-link">About</a></li>
           <li><a href="#contact-form-section" class="nav-link">Contact</a></li>
         </ul>
       </div>
@@ -441,8 +410,7 @@
     <div id="mobile-menu" aria-hidden="true">
       <div id="mobile-menu-inner">
         <a href="#services" class="mob-link">Services</a>
-        <a href="/" class="mob-link">About</a>
-        <a href="/" class="mob-link">Charity</a>
+        <a href="#why-ledgerly" class="mob-link">About</a>
         <a href="#contact-form-section" class="mob-link">Contact</a>
       </div>
     </div>
@@ -451,7 +419,7 @@
   <main id="main-content">
 
   <!-- ===== HERO ===== -->
-  <section id="hero" class="relative bg-[#00393A] md:min-h-screen flex items-center py-12 md:py-16 px-10 sm:px-6">
+  <section id="hero" class="relative bg-[#0F1B2D] md:min-h-screen flex items-center py-12 md:py-16 px-10 sm:px-6">
     <div class="custom-shape-divider-top-1778743887">
       <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
         <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="#f3f3f3"></path>
@@ -464,25 +432,25 @@
 
         <!-- Left column -->
         <div class="flex-1 w-full max-w-[520px] flex flex-col">
-                  <p class="hero-animate font-base text-[11px] font-medium tracking-[0.12em] uppercase order-[-1] mb-3 text-[#fafafa]/60">Payroll services
+                  <p class="hero-animate font-base text-[11px] font-medium tracking-[0.12em] uppercase order-[-1] mb-3 text-[#fafafa]/60">Business Payroll services
 </p>
           <!-- Headline -->
           <h1 id="hero-heading" class="text-[#fafafa] mb-8 order-1 text-[clamp(48px,14vw,64px)] md:text-[70px] lg:text-[70px] leading-[1.0] font-black tracking-[-0.04em] md:whitespace-nowrap font-['Playfair_Display']">
             <span class="w">Payroll</span>
-            <span class="w">should</span>
-            <span class="w">be</span>
+            <span class="w">you</span>
+            <span class="w">can</span>
             <br/>
             <span class="w trusted-wrap">
-              <span class="trusted">trusted.</span>
+              <span class="trusted">trust.</span>
               <svg class="trusted-underline" viewBox="0 0 500 45" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                <path fill="#9CD4B6" d="M 5,22 C 20,14 30,18 44,24 C 100,22 200,14 320,10 C 410,7 462,8.5 494,10 L 494,13 C 462,12 410,10 320,14 C 200,18 100,28 44,36 C 24,40 8,32 5,22 Z"/>
+                <path fill="#C9A24B" d="M 5,22 C 20,14 30,18 44,24 C 100,22 200,14 320,10 C 410,7 462,8.5 494,10 L 494,13 C 462,12 410,10 320,14 C 200,18 100,28 44,36 C 24,40 8,32 5,22 Z"/>
               </svg>
             </span>
           </h1>
 
           <!-- Subline -->
           <p class="hero-animate font-normal text-[18px] text-[#fafafa] opacity-85 mb-6 max-w-[480px] order-2 leading-[1.6] tracking-[-0.01em]">
-         PENNI helps businesses strengthen every part of their payroll function, from strategy and advisory through to governance, compliance, risk, legislation, operating models, processes, systems, and team capability. PENNI exists to give businesses confidence that their people are paid correctly, right down to the last PENNI
+         Ledgerly is a specialist payroll and compliance consultancy. For over 10 years, we've helped organisations design, repair, and run payroll functions that stand up to scrutiny — from award interpretation to enterprise system rollouts. No software to sell. Just people who know payroll, working alongside yours.
           </p>
 
           <!-- CTA button -->
@@ -514,9 +482,12 @@
     var STEP_RATIO   = 1.25;   /* centre-to-centre = RY × STEP_RATIO  */
     var BOTTOM_PAD   = 26;     /* space below lowest coin side-wall   */
     var TOP_PAD      = 24;     /* breathing room above highest coin   */
-    var FACE_COLOR   = '#9fe0c9';
-    var EDGE_COLOR   = '#5fae97';
-    var BG_COLOR     = '#00393A';
+    var FACE_COLOR      = '#DCC38A';
+    var EDGE_COLOR      = '#AB8A40';
+    var HIGHLIGHT_COLOR = '#F5F3EE';
+    var MARK_COLOR      = '#0F1B2D';
+    var BG_COLOR        = '#0F1B2D';
+    var SHADE_JITTER    = [0, -0.05, 0.04, -0.03, 0.05, -0.02]; /* subtle per-coin brightness variance */
     var DURATION     = 0.58;   /* seconds per coin drop               */
     var STAGGER_D    = 0.18;   /* seconds between each coin's start   */
     var EASE         = 'bounce.out';
@@ -530,6 +501,25 @@
     var activeTl = null;
 
     function ns(tag) { return document.createElementNS('http://www.w3.org/2000/svg', tag); }
+
+    /* Small hex-color helpers for per-coin shading and gradients */
+    function hexToRgb(hex) {
+      hex = hex.replace('#', '');
+      return [parseInt(hex.substring(0,2),16), parseInt(hex.substring(2,4),16), parseInt(hex.substring(4,6),16)];
+    }
+    function rgbToHex(rgb) {
+      return '#' + rgb.map(function (v) {
+        v = Math.max(0, Math.min(255, Math.round(v)));
+        return ('0' + v.toString(16)).slice(-2);
+      }).join('');
+    }
+    function mix(hex, target, amount) {
+      var c = hexToRgb(hex), t = hexToRgb(target);
+      return rgbToHex(c.map(function (v, idx) { return v + (t[idx] - v) * amount; }));
+    }
+    function lighten(hex, amount) { return mix(hex, '#ffffff', amount); }
+    function darken(hex, amount)  { return mix(hex, '#000000', amount); }
+    function shade(hex, amount)   { return amount >= 0 ? lighten(hex, amount) : darken(hex, -amount); }
 
     function build() {
       var W = wrap.clientWidth;
@@ -552,6 +542,19 @@
       /* Clear previous render */
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       if (activeTl) { activeTl.kill(); activeTl = null; }
+
+      /* Defs: soft blur filters reused by the grounding shadow + top-coin highlight */
+      var defs = ns('defs');
+      svg.appendChild(defs);
+
+      var highlightBlur = ns('filter');
+      highlightBlur.setAttribute('id', 'coinHighlightBlur');
+      highlightBlur.setAttribute('x', '-60%'); highlightBlur.setAttribute('y', '-60%');
+      highlightBlur.setAttribute('width', '220%'); highlightBlur.setAttribute('height', '220%');
+      var highlightBlurFe = ns('feGaussianBlur');
+      highlightBlurFe.setAttribute('stdDeviation', Math.max(1, 2.5 * scale));
+      highlightBlur.appendChild(highlightBlurFe);
+      defs.appendChild(highlightBlur);
 
       /* Background */
       var bg = ns('rect');
@@ -592,10 +595,33 @@
       /* Build coins bottom-first so each higher coin paints over the one below */
       var groups = [];
       for (var i = 0; i < COIN_COUNT; i++) {
+        var jitter   = SHADE_JITTER[i % SHADE_JITTER.length];
+        var faceBase = shade(FACE_COLOR, jitter);
+        var edgeBase = shade(EDGE_COLOR, jitter * 0.6);
+        var gradId   = 'coinFaceGrad' + i;
+
+        /* Diagonal metallic gradient across the face, unique per coin so the subtle
+           shade jitter above also shows up in the highlight/shadow stops. */
+        var grad = ns('linearGradient');
+        grad.setAttribute('id', gradId);
+        grad.setAttribute('x1', '15%'); grad.setAttribute('y1', '10%');
+        grad.setAttribute('x2', '85%'); grad.setAttribute('y2', '90%');
+        [
+          [0,   lighten(faceBase, 0.28)],
+          [50,  faceBase],
+          [100, darken(faceBase, 0.16)]
+        ].forEach(function (stop) {
+          var s = ns('stop');
+          s.setAttribute('offset', stop[0] + '%');
+          s.setAttribute('stop-color', stop[1]);
+          grad.appendChild(s);
+        });
+        defs.appendChild(grad);
+
         var g    = ns('g');
         var wall = ns('path');
         wall.setAttribute('d',    wallPath(i));
-        wall.setAttribute('fill', EDGE_COLOR);
+        wall.setAttribute('fill', edgeBase);
         g.appendChild(wall);
 
         var face = ns('ellipse');
@@ -603,10 +629,23 @@
         face.setAttribute('cy',   coinCY(i));
         face.setAttribute('rx',   RX);
         face.setAttribute('ry',   RY);
-        face.setAttribute('fill', FACE_COLOR);
+        face.setAttribute('fill', 'url(#' + gradId + ')');
+        face.setAttribute('stroke', darken(edgeBase, 0.22));
+        face.setAttribute('stroke-width', Math.max(1, RY * 0.05));
         g.appendChild(face);
 
         if (i === COIN_COUNT - 1) {
+          /* Specular highlight suggesting a light source on the top coin */
+          var highlight = ns('ellipse');
+          highlight.setAttribute('cx', cx - RX * 0.28);
+          highlight.setAttribute('cy', coinCY(i) - RY * 0.32);
+          highlight.setAttribute('rx', RX * 0.3);
+          highlight.setAttribute('ry', RY * 0.26);
+          highlight.setAttribute('fill', HIGHLIGHT_COLOR);
+          highlight.setAttribute('opacity', '0.3');
+          highlight.setAttribute('filter', 'url(#coinHighlightBlur)');
+          g.appendChild(highlight);
+
           var labelG = ns('g');
           var yScale = RY / RX;
           labelG.setAttribute('transform',
@@ -617,7 +656,7 @@
           label.setAttribute('y', 0);
           label.setAttribute('text-anchor', 'middle');
           label.setAttribute('dominant-baseline', 'middle');
-          label.setAttribute('fill', EDGE_COLOR);
+          label.setAttribute('fill', MARK_COLOR);
           label.setAttribute('font-size', Math.round(RX * 0.55) + 'px');
           label.setAttribute('font-weight', '700');
           label.setAttribute('font-family', 'sans-serif');
@@ -663,44 +702,45 @@
   </script>
 
   <!-- ===== TRUST STATS ===== -->
-  <section id="trust-stats" class="relative bg-[#9CD4B6] py-16 md:py-20">
+  <section id="trust-stats" class="relative bg-[#E7EBEE] py-16 md:py-20">
     <div aria-hidden="true" class="absolute top-0 left-0 w-full overflow-hidden leading-[0]">
       <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-[calc(150%_+_1.3px)] h-[73px]">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#00393A"/>
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#0F1B2D"/>
       </svg>
     </div>
-    <div class="max-w-4xl mx-auto px-6 relative z-[1]">
+    <div class="max-w-4xl mx-auto px-10 relative z-[1]">
       <div class="grid grid-cols-3 text-center">
 
-        <div class="flex flex-col items-center border-r border-[#00393A]/20 px-2 md:px-8" data-stat-col>
+        <div class="flex flex-col items-center border-r border-[#0F1B2D]/20 px-2 md:px-8" data-stat-col>
           <div class="flex items-baseline gap-0.5 md:gap-1">
-            <span class="text-3xl md:text-5xl lg:text-6xl font-black text-[#00393A] leading-none" data-count="25">25</span>
-            <span class="text-xl md:text-3xl lg:text-4xl font-black text-[#00393A] leading-none">+</span>
+            <span class="text-3xl md:text-5xl lg:text-6xl font-black text-[#0F1B2D] leading-none" data-count="10">10</span>
+            <span class="text-xl md:text-3xl lg:text-4xl font-black text-[#0F1B2D] leading-none">+</span>
           </div>
-          <p class="mt-1 md:mt-3 text-[10px] md:text-xs text-[#00393A]/60 tracking-widest uppercase">Years of Experience</p>
+          <p class="mt-1 md:mt-3 text-[10px] md:text-xs text-[#0F1B2D]/60 tracking-widest uppercase">Years advising Australian and international employers</p>
         </div>
 
-        <div class="flex flex-col items-center border-r border-[#00393A]/20 px-2 md:px-8" data-stat-col>
+        <div class="flex flex-col items-center border-r border-[#0F1B2D]/20 px-2 md:px-8" data-stat-col>
           <div class="flex items-baseline gap-0.5 md:gap-1">
-            <span class="text-3xl md:text-5xl lg:text-6xl font-black text-[#00393A] leading-none" data-count="614">614</span>
-            <span class="text-xl md:text-3xl lg:text-4xl font-black text-[#00393A] leading-none">+</span>
+            <span class="text-3xl md:text-5xl lg:text-6xl font-black text-[#0F1B2D] leading-none" data-count="120">120</span>
+            <span class="text-xl md:text-3xl lg:text-4xl font-black text-[#0F1B2D] leading-none">+</span>
           </div>
-          <p class="mt-1 md:mt-3 text-[10px] md:text-xs text-[#00393A]/60 tracking-widest uppercase">Payroll Teams Supported</p>
+          <p class="mt-1 md:mt-3 text-[10px] md:text-xs text-[#0F1B2D]/60 tracking-widest uppercase">Payroll systems migrated and implemented.</p>
         </div>
 
-        <div class="flex flex-col items-center px-2 md:px-8" data-stat-col>
+        <div class="flex flex-col items-center border-r border-[#0F1B2D]/20 px-2 md:px-8" data-stat-col>
           <div class="flex items-baseline gap-0.5 md:gap-1">
-            <span class="text-3xl md:text-5xl lg:text-6xl font-black text-[#00393A] leading-none" data-count="15">15</span>
-            <span class="text-xl md:text-3xl lg:text-4xl font-black text-[#00393A] leading-none">m+</span>
+            <span class="text-xl md:text-3xl lg:text-4xl font-black text-[#0F1B2D] leading-none">$</span>
+            <span class="text-3xl md:text-5xl lg:text-6xl font-black text-[#0F1B2D] leading-none" data-count="27">27</span>
+            <span class="text-xl md:text-3xl lg:text-4xl font-black text-[#0F1B2D] leading-none">M</span>
           </div>
-          <p class="mt-1 md:mt-3 text-[10px] md:text-xs text-[#00393A]/60 tracking-widest uppercase">Dollars Remediated</p>
+          <p class="mt-1 md:mt-3 text-[10px] md:text-xs text-[#0F1B2D]/60 tracking-widest uppercase">In underpayments remediated for clients.</p>
         </div>
 
       </div>
     </div>
     <div aria-hidden="true" class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] rotate-180">
       <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-[calc(138%_+_1.3px)] h-[80px]">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#00393A"/>
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#0F1B2D"/>
       </svg>
     </div>
   </section>
@@ -762,7 +802,7 @@
   </script>
 
   <!-- ===== SERVICES ===== -->
-  <section id="services" class="relative bg-[#00393A] py-24 px-10 sm:px-6">
+  <section id="services" class="relative bg-[#0F1B2D] py-24 px-10 sm:px-6">
     <div class="max-w-[1100px] mx-auto">
       <div class="flex flex-col gap-16">
 
@@ -780,7 +820,7 @@
                     <path d="M4.5 3L1 7l3.5 4"/><path d="M9.5 3L13 7l-3.5 4"/><path d="M8.5 2l-3 10"/>
                   </svg>
                 </span>
-                <span class="svc-nav-label">Payroll Audit + Remediation</span>
+                <span class="svc-nav-label">System Rollouts + Migrations</span>
               </button>
               <button class="svc-nav-tab" role="tab" aria-selected="false" aria-controls="svc1" data-idx="1">
                 <span class="svc-nav-icon" aria-hidden="true">
@@ -788,7 +828,7 @@
                     <path d="M2 10.5L9.5 3L12 5.5L4.5 13L1 13Z"/><path d="M8 4.5L10.5 7"/>
                   </svg>
                 </span>
-                <span class="svc-nav-label">Project Implementation</span>
+                <span class="svc-nav-label">Process Design + Operating Model Advisory</span>
               </button>
               <button class="svc-nav-tab" role="tab" aria-selected="false" aria-controls="svc2" data-idx="2">
                 <span class="svc-nav-icon" aria-hidden="true">
@@ -796,7 +836,7 @@
                     <rect x="1" y="8" width="3" height="5"/><rect x="5.5" y="5" width="3" height="8"/><rect x="10" y="2" width="3" height="11"/>
                   </svg>
                 </span>
-                <span class="svc-nav-label">Operating Model</span>
+                <span class="svc-nav-label">Crisis Response + Interim Payroll Support</span>
               </button>
               <button class="svc-nav-tab" role="tab" aria-selected="false" aria-controls="svc3" data-idx="3">
                 <span class="svc-nav-icon" aria-hidden="true">
@@ -804,7 +844,7 @@
                     <circle cx="5" cy="4.5" r="2.5"/><path d="M1 13c0-2.21 1.79-4 4-4s4 1.79 4 4"/><path d="M10 2.5c1.38 0 2.5 1.12 2.5 2.5S11.38 7.5 10 7.5"/><path d="M12.5 13c0-1.93-1.12-3.5-2.5-3.5"/>
                   </svg>
                 </span>
-                <span class="svc-nav-label">Emergency Payroll</span>
+                <span class="svc-nav-label">Compliance Audits + Back-Pay Resolution</span>
               </button>
               <button class="svc-nav-tab" role="tab" aria-selected="false" aria-controls="svc4" data-idx="4">
                 <span class="svc-nav-icon" aria-hidden="true">
@@ -812,7 +852,7 @@
                     <path d="M7 1L1 4.5l6 3.5 6-3.5L7 1z"/><path d="M1 4.5V9"/><path d="M3.5 6v4c0 1 1.5 2 3.5 2s3.5-1 3.5-2V6"/>
                   </svg>
                 </span>
-                <span class="svc-nav-label">Training + Mentorship</span>
+                <span class="svc-nav-label">Team Upskilling + Capability Building</span>
               </button>
             </nav>
 
@@ -826,16 +866,14 @@
                       <path d="M4.5 3L1 7l3.5 4"/><path d="M9.5 3L13 7l-3.5 4"/><path d="M8.5 2l-3 10"/>
                     </svg>
                   </span>
-                  <span class="svc-acc-title-text">Payroll Audit + Remediation + Rectification</span>
+                  <span class="svc-acc-title-text">System Rollouts + Migrations</span>
                   <svg class="svc-acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
                 </button>
                 <div class="svc-body">
                   <div class="svc-body-inner">
-                    <h3 class="svc-panel-title">Payroll Audit + Remediation + Rectification</h3>
-                    <p>Payroll is complex, and when issues arise, the consequences can be significant.</p>
-                    <p>PENNI provides independent payroll audit services, delivering detailed payroll compliance reviews across your systems, processes and controls. We identify underpayments, overpayments and areas of payroll risk, helping you understand exactly where issues may exist. </p>
-                    <p>We also support remediation and rectification, including risk quantification, back pay calculations and implementing the right controls to ensure issues are resolved and do not reoccur.</p>
-                    <p>Our focus is to provide clarity, confidence and a clear path forward, so your payroll function is accurate, compliant and built for long-term success.</p>
+                    <h3 class="svc-panel-title">System Rollouts + Migrations</h3>
+                    <p>We run payroll system implementations and migrations from start to finish — UKG, Workday, ADP, Dayforce, SAP SuccessFactors. That covers vendor selection, configuration, testing, and go-live.</p>
+                    <p>We make sure your awards and pay rules are set up to calculate correctly, and we check every result against your old system before cutover. You get a system your team understands, not a black box.</p>
                   </div>
                 </div>
               </div>
@@ -847,16 +885,14 @@
                       <path d="M2 10.5L9.5 3L12 5.5L4.5 13L1 13Z"/><path d="M8 4.5L10.5 7"/>
                     </svg>
                   </span>
-                  <span class="svc-acc-title-text">Payroll Project Implementation</span>
+                  <span class="svc-acc-title-text">Process Design + Operating Model Advisory</span>
                   <svg class="svc-acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
                 </button>
                 <div class="svc-body">
                   <div class="svc-body-inner">
-                    <h3 class="svc-panel-title">Payroll Project Implementation</h3>
-                    <p>Implementing or upgrading payroll and workforce systems is complex, with multiple moving parts across systems, processes and people.</p>
-                    <p>PENNI provides payroll project implementation support across all project streams, ensuring your payroll function is represented, structured and set up for success from day one. We work alongside internal teams and vendors to provide independent payroll assurance throughout the delivery lifecycle. Our support spans planning, design, testing and delivery, including go-live readiness and transition to BAU, ensuring payroll accuracy and compliance are maintained at every stage.</p>
-                    <p>We also bring deep experience across leading workforce management systems, including UKG and WorkDay, supporting organisations through implementations, upgrades and system optimisation.</p>
-                    <p>Our focus is to deliver structured, well-governed projects that minimise risk and ensure a smooth, confident go-live.</p>
+                    <h3 class="svc-panel-title">Process Design + Operating Model Advisory</h3>
+                    <p>Most payroll problems are process problems. We map how your payroll runs — from timesheets to the general ledger — and find where errors and rework creep in.</p>
+                    <p>Then we design a better setup: clear ownership, sound controls, and documentation your team will actually use. We also advise on whether to run payroll in-house, outsource it, or mix both — and since we don't sell software or bureau services, our advice has no sales agenda.</p>
                   </div>
                 </div>
               </div>
@@ -868,15 +904,14 @@
                       <rect x="1" y="8" width="3" height="5"/><rect x="5.5" y="5" width="3" height="8"/><rect x="10" y="2" width="3" height="11"/>
                     </svg>
                   </span>
-                  <span class="svc-acc-title-text">Operating Model + Process Excellence</span>
+                  <span class="svc-acc-title-text">Crisis Response + Interim Payroll Support</span>
                   <svg class="svc-acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
                 </button>
                 <div class="svc-body">
                   <div class="svc-body-inner">
-                    <h3 class="svc-panel-title">Operating Model + Process Excellence</h3>
-                    <p>A well-designed payroll operating model is critical to ensuring accuracy, efficiency and long-term compliance.</p>
-                    <p>PENNI supports organisations in reviewing and optimising their payroll operating model, including team structure, processes, controls and ways of working. We assess how your payroll function is set up today, identifying gaps, inefficiencies and areas of risk. Our approach focuses on building clear, structured processes and governance frameworks that support consistency, reduce manual effort and minimise errors. We work closely with teams to streamline workflows, improve system utilisation and ensure responsibilities are clearly defined across the payroll function.</p>
-                    <p>Whether you are evolving your payroll function, preparing for system change or looking to improve performance, we help create scalable, sustainable models that support long-term success.</p>
+                    <h3 class="svc-panel-title">Crisis Response + Interim Payroll Support</h3>
+                    <p>When payroll breaks, we step in fast. A key resignation, a failed go-live, a system outage — our consultants can be running your pay cycle within days.</p>
+                    <p>They've run payrolls from 200 to 40,000 employees and work inside your systems from day one. Once things are stable, we find the root cause and fix it, so the same failure doesn't happen twice.</p>
                   </div>
                 </div>
               </div>
@@ -888,18 +923,14 @@
                       <circle cx="5" cy="4.5" r="2.5"/><path d="M1 13c0-2.21 1.79-4 4-4s4 1.79 4 4"/><path d="M10 2.5c1.38 0 2.5 1.12 2.5 2.5S11.38 7.5 10 7.5"/><path d="M12.5 13c0-1.93-1.12-3.5-2.5-3.5"/>
                     </svg>
                   </span>
-                  <span class="svc-acc-title-text">Emergency Payroll Management</span>
+                  <span class="svc-acc-title-text">Compliance Audits + Back-Pay Resolution</span>
                   <svg class="svc-acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
                 </button>
                 <div class="svc-body">
                   <div class="svc-body-inner">
-                    <h3 class="svc-panel-title">Emergency Payroll Management</h3>
-                    <p>When payroll functions come under pressure, the impact can be immediate and significant. Errors, compliance risks, and overwhelmed teams can quickly escalate if not properly addressed.</p>
-                    <p>PENNI provides Emergency Payroll Management support, deploying experienced payroll professionals into your business to stabilise, control and uplift your payroll function when it's needed most.</p>
-                    <p>We step in quickly to assess the current state of your payroll, identify critical issues and implement immediate controls to restore accuracy and confidence. From resolving backlogs and compliance concerns to supporting teams under strain, our focus is on regaining control and reducing risk.
-                    Beyond short-term fixes, we work to strengthen processes, improve governance and set your payroll function up for stability moving forward. Once the function is operating effectively and sustainably, we transition out, leaving behind a more controlled, resilient payroll environment.
-                    </p>
-                    <p>Whether you're facing unexpected gaps, system challenges or operational disruption, PENNI provides the expertise to step in, steady the function and get it back on track.</p>
+                    <h3 class="svc-panel-title">Compliance Audits + Back-Pay Resolution</h3>
+                    <p>We audit your payroll line by line against awards, agreements, super, and state rules to confirm people have been paid what they're owed.</p>
+                    <p>If we find underpayments, we handle the whole fix: exact calculations, employee communications, and dealings with the Fair Work Ombudsman where needed. We've resolved matters from a few thousand dollars to over $12 million. We also run annual health checks for clients who'd rather catch issues early.</p>
                   </div>
                 </div>
               </div>
@@ -911,16 +942,14 @@
                       <path d="M7 1L1 4.5l6 3.5 6-3.5L7 1z"/><path d="M1 4.5V9"/><path d="M3.5 6v4c0 1 1.5 2 3.5 2s3.5-1 3.5-2V6"/>
                     </svg>
                   </span>
-                  <span class="svc-acc-title-text">Payroll Training + Mentorship</span>
+                  <span class="svc-acc-title-text">Team Upskilling + Capability Building</span>
                   <svg class="svc-acc-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
                 </button>
                 <div class="svc-body">
                   <div class="svc-body-inner">
-                    <h3 class="svc-panel-title">Payroll Training + Mentorship</h3>
-                    <p>Strong payroll outcomes rely on knowledgeable, confident teams who understand both the technical and operational complexity of payroll.</p>
-                    <p>PENNI provides targeted payroll training tailored to your specific payroll environment, systems and operating model. We work with organisations to upskill payroll teams, leaders and new starters, ensuring they have the knowledge and confidence to manage payroll accurately and compliantly.</p>
-                    <p>We have supported a range of organisations through tailored training programs, helping teams strengthen capability, improve decision-making and better navigate day-to-day payroll challenges.</p>
-                    <p>Our approach goes beyond one-off training sessions. We offer ongoing mentorship and support, building internal capability and creating teams that are equipped to manage complexity with confidence.</p>
+                    <h3 class="svc-panel-title">Team Upskilling + Capability Building</h3>
+                    <p>We train your payroll team on your systems and your awards — practical, hands-on sessions, not generic courseware. Programs run from new-starter basics to advanced award interpretation and payroll leadership.</p>
+                    <p>We also build the reference material your team needs to keep running well: procedure manuals, interpretation guides, and knowledge bases that outlast staff turnover.</p>
                   </div>
                 </div>
               </div>
@@ -929,24 +958,24 @@
           </div><!-- /svc-widget -->
         </div>
 
-        <!-- Penni in practice -->
-        <div class="flex flex-col md:flex-row gap-12 md:gap-24 items-center pb-10">
+        <!-- Ledgerly in practice -->
+        <div id="why-ledgerly" class="flex flex-col md:flex-row gap-12 md:gap-24 items-center pb-10">
 
           <!-- Left: text -->
           <div class="flex-1">
-            <h2 class="col-heading">Why choose PENNI?</h2>
-            <p class="text-[16px] text-[#fafafa] opacity-80 leading-[1.7] mb-4">PENNI knows the framework for building trusted payroll. With over 25 years of combined experience, we've built large-scale payroll teams, delivered over $15 million in compliance remediation programs, and implemented enterprise systems including UKG, Workday, and Chris21.</p>
-            <p class="text-[16px] text-[#fafafa] opacity-80 leading-[1.7] mb-4">We support businesses of all sizes, from local teams to global organisations across FMCG, healthcare, retail, hospitality and logistics.</p>
-            <p class="text-[16px] text-[#fafafa] opacity-80 leading-[1.7] mb-4">Our experience covers every stage of payroll delivery, from system implementation and process design to building payroll capability through tailored training, ensuring accuracy and compliance every step of the way.</p>
-            <p class="text-[16px] text-[#fafafa] opacity-80 leading-[1.7]">At PENNI, our mission is simple: to help businesses achieve seamless payroll delivery, strong compliance, and sustainable processes. No matter how complex the challenge.</p>
+            <h2 class="col-heading">Why choose Ledgerly?</h2>
+            <p class="text-[16px] text-[#fafafa] opacity-80 leading-[1.7] mb-4"><strong>Experience that runs deep.</strong> Our consultants average fourteen years in payroll practice, drawn from in-house payroll leadership, Big Four advisory, and major system implementers. We've sat in your chair, and we've fixed the problems you're facing — usually more than once.</p>
+            <p class="text-[16px] text-[#fafafa] opacity-80 leading-[1.7] mb-4"><strong>Breadth across industries.</strong> We've delivered for employers in healthcare, retail, hospitality, higher education, logistics, mining, and government — from 150-employee organisations to national workforces above 40,000. Complex awards and multi-entity structures are our everyday work, not edge cases.</p>
+            <p class="text-[16px] text-[#fafafa] opacity-80 leading-[1.7] mb-4"><strong>Rigour at every stage.</strong> Every engagement follows a defined delivery method: discovery, design, build, validation, and handover — each with documented outputs and sign-off points. You'll always know where the work stands, what's been verified, and what comes next.</p>
+            <p class="text-[16px] text-[#fafafa] opacity-80 leading-[1.7]"><strong>A mission we take seriously.</strong> People trust their employer to pay them correctly, on time, every time. We exist to make that trust well-placed. Precision isn't a tagline for us — it's the standard every deliverable is measured against.</p>
             <div class="mt-6 self-start">
               <a href="#contact-form-section" class="btn-pill">Learn more</a>
             </div>
           </div>
 
           <!-- Right: image -->
-          <div class="flex-1 w-full">
-            <img src="/assets/images/Penni+in+practice.webp" alt="Penni in practice" width="800" height="600" loading="lazy" class="w-full h-auto rounded-xl object-cover">
+          <div class="flex-1 w-full max-w-[420px] md:max-w-none mx-auto md:mx-0">
+            <img src="/public/ledgerly-about.webp" alt="Ledgerly in practice" width="800" height="537" loading="lazy" class="w-full h-auto rounded-xl object-cover">
           </div>
 
         </div>
@@ -1077,56 +1106,56 @@
 
         <!-- Left: Form -->
         <div class="p-8 md:p-12">
-          <h2 class="text-2xl md:text-3xl font-black text-[#00393A] mb-2 leading-tight">Contact Us</h2>
-          <p class="text-sm text-[#00393A]/60 mb-8">Don't be shy! Get in touch and kickstart your payroll change today.</p>
+          <h2 class="text-2xl md:text-3xl font-black text-[#0F1B2D] mb-2 leading-tight">Contact Us</h2>
+          <p class="text-sm text-[#0F1B2D]/60 mb-8">Don't be shy! Get in touch and kickstart your payroll change today.</p>
 
           <form id="contact-form" novalidate>
 
             <!-- Row 1: First Name + Last Name -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
               <div>
-                <label for="c-first-name" class="block text-xs font-semibold uppercase tracking-widest text-[#00393A]/50 mb-2">First Name</label>
+                <label for="c-first-name" class="block text-xs font-semibold uppercase tracking-widest text-[#0F1B2D]/50 mb-2">First Name</label>
                 <input type="text" id="c-first-name" name="first_name" placeholder="Required" autocomplete="given-name" required
-                  class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00393A]/20 focus:border-[#00393A]/30 transition" />
+                  class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0F1B2D]/20 focus:border-[#0F1B2D]/30 transition" />
               </div>
               <div>
-                <label for="c-last-name" class="block text-xs font-semibold uppercase tracking-widest text-[#00393A]/50 mb-2">Last Name</label>
+                <label for="c-last-name" class="block text-xs font-semibold uppercase tracking-widest text-[#0F1B2D]/50 mb-2">Last Name</label>
                 <input type="text" id="c-last-name" name="last_name" placeholder="Required" autocomplete="family-name" required
-                  class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00393A]/20 focus:border-[#00393A]/30 transition" />
+                  class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0F1B2D]/20 focus:border-[#0F1B2D]/30 transition" />
               </div>
             </div>
 
             <!-- Row 2: Company -->
             <div class="mb-5">
-              <label for="c-company" class="block text-xs font-semibold uppercase tracking-widest text-[#00393A]/50 mb-2">Company</label>
+              <label for="c-company" class="block text-xs font-semibold uppercase tracking-widest text-[#0F1B2D]/50 mb-2">Company</label>
               <input type="text" id="c-company" name="company" placeholder="Required" autocomplete="organization" required
-                class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00393A]/20 focus:border-[#00393A]/30 transition" />
+                class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0F1B2D]/20 focus:border-[#0F1B2D]/30 transition" />
             </div>
 
             <!-- Row 3: Email + Phone -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
               <div>
-                <label for="c-email" class="block text-xs font-semibold uppercase tracking-widest text-[#00393A]/50 mb-2">Email</label>
+                <label for="c-email" class="block text-xs font-semibold uppercase tracking-widest text-[#0F1B2D]/50 mb-2">Email</label>
                 <input type="email" id="c-email" name="email" placeholder="Required" autocomplete="email" required
-                  class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00393A]/20 focus:border-[#00393A]/30 transition" />
+                  class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0F1B2D]/20 focus:border-[#0F1B2D]/30 transition" />
               </div>
               <div>
-                <label for="c-phone" class="block text-xs font-semibold uppercase tracking-widest text-[#00393A]/50 mb-2">Phone</label>
+                <label for="c-phone" class="block text-xs font-semibold uppercase tracking-widest text-[#0F1B2D]/50 mb-2">Phone</label>
                 <input type="tel" id="c-phone" name="phone" placeholder="Required" autocomplete="tel" required
-                  class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00393A]/20 focus:border-[#00393A]/30 transition" />
+                  class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0F1B2D]/20 focus:border-[#0F1B2D]/30 transition" />
               </div>
             </div>
 
             <!-- Row 4: Message -->
             <div class="mb-8">
-              <label for="c-message" class="block text-xs font-semibold uppercase tracking-widest text-[#00393A]/50 mb-2">Message</label>
+              <label for="c-message" class="block text-xs font-semibold uppercase tracking-widest text-[#0F1B2D]/50 mb-2">Message</label>
               <textarea id="c-message" name="message" rows="4" placeholder="Tell us what you're looking for…" required
-                class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00393A]/20 focus:border-[#00393A]/30 transition resize-none"></textarea>
+                class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0F1B2D]/20 focus:border-[#0F1B2D]/30 transition resize-none"></textarea>
             </div>
 
             <!-- Submit -->
             <button type="submit"
-              class="w-full bg-[#00393A] text-white font-bold text-xs uppercase tracking-widest py-4 rounded-lg hover:bg-[#9CD4B6] hover:text-[#00393A] hover:scale-[1.03] active:scale-[0.99] transition-all">
+              class="w-full bg-[#0F1B2D] text-white font-bold text-xs uppercase tracking-widest py-4 rounded-lg hover:bg-[#C9A24B] hover:text-[#0F1B2D] hover:scale-[1.03] active:scale-[0.99] transition-all">
               Submit
             </button>
 
@@ -1136,51 +1165,51 @@
           <div id="contact-success" class="hidden flex-col items-center text-center py-12 gap-4">
             <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true">
               <circle cx="26" cy="26" r="26" fill="#E7EBEE"/>
-              <path d="M15 26l8 8 14-14" stroke="#00393A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M15 26l8 8 14-14" stroke="#0F1B2D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <h3 class="text-xl font-black text-[#00393A]">Message Sent!</h3>
-            <p class="text-sm text-[#00393A]/60">Thanks — we'll be in touch shortly.</p>
+            <h3 class="text-xl font-black text-[#0F1B2D]">Message Sent!</h3>
+            <p class="text-sm text-[#0F1B2D]/60">Thanks — we'll be in touch shortly.</p>
           </div>
         </div>
 
         <!-- Right: Info panel -->
-        <div class="bg-[#9CD4B6] p-8 md:p-12 flex flex-col gap-7 justify-center">
+        <div class="bg-[#F5F3EE] p-8 md:p-12 flex flex-col gap-7 justify-center">
 
-          <div class="inline-flex items-center bg-[#00393A] rounded-full px-4 py-3 self-start">
-            <img src="/public/PENNI_TEXT_LOGO_MONEY-Photoroom.svg" alt="Penni" width="890" height="264" class="h-7 w-auto block">
+          <div class="inline-flex items-center bg-[#0F1B2D] rounded-full px-4 py-3 self-start">
+            <img src="/public/icons/ledgerly-navbar-56px-dark-bg.png" alt="Ledgerly" width="747" height="192" class="h-7 w-auto block">
           </div>
 
           <div>
-            <p class="text-sm font-bold uppercase tracking-widest text-[#00393A] mb-3">Location</p>
-            <p class="text-sm font-medium text-[#00393A] leading-relaxed">10-20 Gwynne Street<br>Cremorne, VIC 3121</p>
+            <p class="text-sm font-bold uppercase tracking-widest text-[#0F1B2D] mb-3">Location</p>
+            <p class="text-sm font-medium text-[#0F1B2D] leading-relaxed">Level 9, 412 Collins Street<br>Melbourne VIC 3000</p>
           </div>
 
-          <div class="w-8 h-px bg-[#00393A]/20"></div>
+          <div class="w-8 h-px bg-[#0F1B2D]/20"></div>
 
           <div>
-            <p class="text-sm font-bold uppercase tracking-widest text-[#00393A] mb-3">Call / Text</p>
+            <p class="text-sm font-bold uppercase tracking-widest text-[#0F1B2D] mb-3">Call / Text</p>
             <div class="flex flex-col gap-1.5">
-              <a href="tel:0000000000" class="text-sm font-medium text-[#00393A] hover:opacity-70 transition">0430 110 189</a>
-              <a href="mailto:info@penni.com.au" class="text-sm text-[#00393A] hover:opacity-70 transition">info@penni.com.au</a>
+              <a href="tel:0390124470" class="text-sm font-medium text-[#0F1B2D] hover:opacity-70 transition">(03) 9012 4470</a>
+              <a href="mailto:hello@ledgerly.com.au" class="text-sm text-[#0F1B2D] hover:opacity-70 transition">hello@ledgerly.com.au</a>
             </div>
           </div>
 
-          <div class="w-8 h-px bg-[#00393A]/20"></div>
+          <div class="w-8 h-px bg-[#0F1B2D]/20"></div>
 
           <div>
-            <p class="text-sm font-bold uppercase tracking-widest text-[#00393A] mb-3">Hours</p>
+            <p class="text-sm font-bold uppercase tracking-widest text-[#0F1B2D] mb-3">Hours</p>
             <div class="flex flex-col gap-1.5 text-sm">
               <div class="flex justify-between gap-6">
-                <span class="font-medium text-[#00393A]">Mon–Fri</span>
-                <span class="text-[#00393A]">9am–5pm</span>
+                <span class="font-medium text-[#0F1B2D]">Mon–Fri</span>
+                <span class="text-[#0F1B2D]">8:30am–5:30pm</span>
               </div>
               <div class="flex justify-between gap-6">
-                <span class="font-medium text-[#00393A]">Sat</span>
-                <span class="text-[#00393A]">Closed</span>
+                <span class="font-medium text-[#0F1B2D]">Sat</span>
+                <span class="text-[#0F1B2D]">Closed</span>
               </div>
               <div class="flex justify-between gap-6">
-                <span class="font-medium text-[#00393A]">Sun</span>
-                <span class="text-[#00393A]">Closed</span>
+                <span class="font-medium text-[#0F1B2D]">Sun</span>
+                <span class="text-[#0F1B2D]">Closed</span>
               </div>
             </div>
           </div>
@@ -1194,7 +1223,7 @@
   </main>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="bg-[#002829]">
+  <footer class="bg-[#0F1B2D]">
     <div class="max-w-[1200px] mx-auto px-6 pt-16 pb-10">
 
       <!-- Main row -->
@@ -1202,8 +1231,8 @@
 
         <!-- Left: logo + tagline -->
         <div class="flex items-center gap-5">
-          <img src="/public/PENNI_TEXT_LOGO_MONEY-Photoroom.svg" alt="Penni" width="890" height="264" loading="lazy" class="h-8 w-auto block mr-1">
-          <p class="text-[15px] font-semibold text-[#9CD4B6] tracking-[-0.01em] leading-tight">The Right Pay.<br>The Right Way.</p>
+          <img src="/public/icons/ledgerly-navbar-56px-dark-bg.png" alt="Ledgerly" width="747" height="192" loading="lazy" class="h-8 w-auto block mr-1">
+      
         </div>
 
         <!-- Right: social icons -->
@@ -1234,7 +1263,7 @@
 
       <!-- Bottom bar -->
       <div class="flex flex-col md:flex-row justify-between items-center gap-2 pt-6">
-<p class="font-base text-[12px] text-white/40 leading-relaxed max-w-xl">Penni acknowledges the Traditional Custodians of the land on which we live and work.<br/>We pay our respects to Elders past and present.</p>
+<p class="font-base text-[12px] text-white/40 leading-relaxed max-w-xl">Ledgerly acknowledges the Traditional Custodians of the lands on which we work, the Wurundjeri Woi-wurrung people of the Kulin Nation, and pays respect to Elders past and present.</p>
       </div>
 
     </div>
